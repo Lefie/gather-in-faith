@@ -63,7 +63,7 @@ An example of a Christian Club
 
 ![register a club](documentation/registerclub.png)
 
-/createevent - page for a club to create an event 
+/clubname/createevent - page for a club to create an event 
 ![event creation](documentation/createevent.png)
 
 /clubname - homepage for a Christian club 
