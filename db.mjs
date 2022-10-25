@@ -10,7 +10,9 @@ import mongoose from 'mongoose';
 */
 
 const User = new mongoose.Schema({
-    username : {type:String,required:true},
+    username : {
+    firstname :{type:String,required:true},
+    lastname:{type:String,required:true}},
     //password needs authentication
     role : {type:String,required:true},
     club: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Club' }],
@@ -26,7 +28,8 @@ const Event = new mongoose.Schema({
     date: {type:Date,required:true},
     time: {type:String,required:true},
     contactName: {type:String,required:true},
-    contactEmail: {type:String,required:true}
+    contactEmail: {type:String,required:true},
+    club: { type: mongoose.Schema.Types.ObjectId, ref: 'Club' }
 
 });
 

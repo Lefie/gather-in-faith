@@ -21,8 +21,8 @@ An Example user as a chaplain:
 ```javascript
 {
   role: "Chaplain",
-  username: "Brendan M",
-  password : //hash
+  username: {firstname: "Billy" , lastname: "Kim"},
+  password : //hash,
   club: // a reference to Christian club object,
   canCreateEvent: true
 }
@@ -37,7 +37,7 @@ An example of a Christian Club
   studentLeader : //reference to user (via reference)
   studentMembers: [/*reference to user, reference to user*/], //via reference
   event:[{
-  eventName: "Carepackage Event ", date: "November 14", time: "7-9pm", contactName : "Billy", contactEmail: "billy@gmail.com"
+  eventName: "Carepackage Event ", date: "November 14", time: "7-9pm", contactName : "Billy", contactEmail: "billy@gmail.com",club : //reference to club
 }] //via embed
 }
 ```
@@ -48,21 +48,45 @@ An example of a Christian Club
 
 ## Wireframes
 
+/home - homepage for logging in or registering a new user
+![home](documentation/home.png)
 
-/list/create - page for creating a new shopping list
+/register - page for registering a new user
 
-![list create](documentation/list-create.png)
+![register](documentation/register.png)
 
-/list - page for showing all shopping lists
+/login - page for existing users to log in 
 
-![list](documentation/list.png)
+![login](documentation/login.png)
 
-/list/slug - page for showing specific shopping list
+/register/club - page for registering a new Christian club
 
-![list](documentation/list-slug.png)
+![register a club](documentation/registerclub.png)
+
+/createevent - page for a club to create an event 
+![event creation](documentation/createevent.png)
+
+/clubname - homepage for a Christian club 
+![club homepage](documentation/clubhome.png)
+
+/clubname/editclub - page to edit info for a club
+![edit club](documentation/editclub.png)
+
+/view - page to view all clubs
+![view all clubs](documentation/viewclubs.png)
+
+/view/clubname - to view a specific club
+![view one club](documentation/viewoneclub.png)
+
+/clubname/myevents - to view events a Christian club has created 
+![view my events](documentation/editmyevents.png)
+
+/clubname/editevent - to edit one event
+![edit an event](documentation/editoneevent.png)
 
 ## Site map
-
+Site map 
+![sitemap](documentation/sitemap.png)
 
 
 
