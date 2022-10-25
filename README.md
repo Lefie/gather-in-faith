@@ -11,61 +11,40 @@ Gather in Faith is a web app that serves as a centralized platform to manage and
 
 The application will store Users based on their different roles (club leaders or students), Christian clubs, Events
 
-* Chaplains can register one Christian club 
-* Student can be in one Christian club 
-* Christian club can have users with different roles, and a list of events
-* Events can have event title ,date, time and point of contact person (user object)
+* A user can have one Christian club 
+* Each Christian club can have multiple users
+* Each Christian club can have multiple events ( an event includes : event title ,date, time and contact info)
 
 
-An Example Chaplain:
+An Example user as a chaplain:
 
 ```javascript
 {
   role: "Chaplain",
   username: "Brendan M",
   password : //hash
-  club: // a reference to Christian club object
+  club: // a reference to Christian club object,
+  canCreateEvent: true
 }
 ```
 
-An Example of Student 
-
-```javascript
-{
-  role: "Student",
-  username: "Rebekah Lee",
-  password : //hash
-  club: "Asian American Christian Fellowship"
-}
-```
 An example of a Christian Club
 
 ```javascript
 {
-  club: "The Navigators",
-  leader : [{chaplain object},{chaplain object}],
-  studentMembers: [{student object},{student object}],
-  event:[{event object},{event object}]
-}
-```
-
-An example of an event 
-```javascript
-{
-  eventName: "Carepackage Event ",
-  date: "November 14",
-  time: "7-9pm",
-  contactPerson_name : // user object,
-  contactEmail: "billy@gmail.com"
-
-  
+  club: "180 Fellowship",
+  chaplain: //reference to user (via reference)
+  studentLeader : //reference to user (via reference)
+  studentMembers: [/*reference to user, reference to user*/], //via reference
+  event:[{
+  eventName: "Carepackage Event ", date: "November 14", time: "7-9pm", contactName : "Billy", contactEmail: "billy@gmail.com"
+}] //via embed
 }
 ```
 
 
 ## [Link to Commented First Draft Schema](db.mjs) 
 
-(__TODO__: create a first draft of your Schemas in db.mjs and link to it)
 
 ## Wireframes
 
@@ -94,7 +73,7 @@ An example of an event
 3. as a chaplain user, I can create a new event
 4. as a chaplain user, I can edit the event
 5. as a chaplain user, I can cancel an event 
-4. as a general user, I can view all upcoming events 
+4. as a general user(both student and chaplain), I can view all upcoming events 
 5. as a student user, I can join as a member of a Christian club 
 
 ## Research Topics
@@ -105,7 +84,7 @@ An example of an event
    
 
 * (6 points) React.js
-    * used React.js as the frontend framework.
+    * used React.js as the frontend framework. I have used React only once before and still do not know much. I will assign it 6. 
 
 9 points total out of 8 required points 
 

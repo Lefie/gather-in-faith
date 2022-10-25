@@ -1,36 +1,43 @@
 import mongoose from 'mongoose';
 
-const Chaplain = new mongoose.Schema({
+//USERS 
+/*
+- users can create their own username -potentially authenticated too
+- password needs to be authenticated 
+- a role of whether or not they are a student or a chaplain is required. Final goal will be a drop down menu for them to choose from
+- Chplains must have a club. Students can have 0 or 1
+- canCreateEvent is based on the role. Default is going to be false.
+*/
 
+const User = new mongoose.Schema({
     username : {type:String,required:true},
-    password : {type: Number,required:true},
+    //password needs authentication
     role : {type:String,required:true},
-    club:Club.club
+    club: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Club' }],
+    canCreateEvent: false
 
 });
 
-const Student = new mongoose.Schema({
-
-    username : {type:String,required:true},
-    password : {type: Number,required:true},
-    role : {type:String,required:true},
-    club:{type:String,required:true}
-
-});
-
-const Club = new mongoose.Schema({
-    club : {type:String,required:true},
-    leader:[Chaplain],
-    studentMembers: [Student],
-    event : [Event],
-
-});
-
+//one or more events hosted by one Christian club
+//An event can be removed and after the date, it must be removed
 const Event = new mongoose.Schema({
+    _id:true,
     eventName : {type:String,required:true},
-    date: {type:String,required:true},
+    date: {type:Date,required:true},
     time: {type:String,required:true},
-    contactPerson: Chaplain,
+    contactName: {type:String,required:true},
     contactEmail: {type:String,required:true}
 
 });
+
+//a Christian club 
+//each club must have a chaplain or a student leader
+//it has student members that shows a list of students who belong to a certain club
+const Club = new mongoose.Schema({
+    club : {type:String,required:true},
+    chaplain: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    studentLeader: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    studentMembers: [User,User],
+    event : [Event]
+});
+
