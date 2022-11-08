@@ -43,7 +43,7 @@ const EvtDetails = ({evt}) =>{
             club: clubName
         };
 
-        const response = await fetch(`http://localhost:4000/api/${evt._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(event),
             headers:{

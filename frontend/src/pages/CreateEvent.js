@@ -25,7 +25,7 @@ const CreateEvent = () =>{
             club: clubName
         };
 
-        const response = await fetch('http://localhost:4000/api',{
+        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api',{
             method:'POST',
             body: JSON.stringify(event),
             headers:{
