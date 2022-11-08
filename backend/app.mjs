@@ -1,15 +1,39 @@
-import express from 'express'
-import path from 'path'
-import { fileURLToPath } from 'url';
+import express from 'express';
+import * as dotenv from 'dotenv';
 import mongoose from 'mongoose';
-import "./db.mjs"
+import eventRouter  from './routes/events.mjs';
+import cors from "cors";
 
+
+
+dotenv.config(); // process.env -> now it has keys and values defined in .env file
 const app = express();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-app.set("view engine",'hbs');
 
-app.use(express.urlencoded({extended:false}));
+//some middleware
+app.use(express.json());
+app.use(cors())
+
+const eventModel = mongoose.model('Event');
+
+app.use((req,res,next)=>{
+    console.log(req.method, req.path)
+    next();
+});
+
+app.use('/api', eventRouter);
 
 
-app.listen(3000);
+
+
+mongoose.connect(process.env.MG_URI)
+.then(()=>{
+    app.listen(process.env.PORT || 4000,()=>{
+        console.log("Connected", process.env.PORT)
+    });
+
+})
+.catch((error)=>{
+    console.log("Bad news");
+    console.log(error)
+})
+

@@ -1,4 +1,5 @@
-import mongoose from 'mongoose';
+// this file serves as a reference to what the models may look like
+//import mongoose from 'mongoose';
 
 //USERS 
 /*
@@ -9,6 +10,7 @@ import mongoose from 'mongoose';
 - canCreateEvent is based on the role. Default is going to be false.
 */
 
+/*
 const User = new mongoose.Schema({
     username : {
     firstname :{type:String,required:true},
@@ -19,9 +21,11 @@ const User = new mongoose.Schema({
     canCreateEvent: false
 
 });
+*/
 
 //one or more events hosted by one Christian club
 //An event can be removed and after the date, it must be removed
+/*
 const Event = new mongoose.Schema({
     _id:true,
     eventName : {type:String,required:true},
@@ -32,10 +36,12 @@ const Event = new mongoose.Schema({
     club: { type: mongoose.Schema.Types.ObjectId, ref: 'Club' }
 
 });
+*/
 
 //a Christian club 
 //each club must have a chaplain or a student leader
 //it has student members that shows a list of students who belong to a certain club
+/*
 const Club = new mongoose.Schema({
     club : {type:String,required:true},
     chaplain: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
@@ -43,4 +49,5 @@ const Club = new mongoose.Schema({
     studentMembers: [User,User],
     event : [Event]
 });
+*/
 

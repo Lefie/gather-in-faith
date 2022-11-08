@@ -1,0 +1,27 @@
+
+import {Link } from 'react-router-dom';
+const Navbar = () =>{
+
+    return (
+    <header>
+        <div className = "nav-container">
+        <Link to = "/">
+        <h3 className = "logo">GatherInFaith</h3>
+        </Link>
+        
+        <Link to = "/createevent">
+        <h4 className = "page">create event</h4>
+        </Link>
+        <Link to = "/viewevent">
+        <h4 className = "page">view events</h4>
+        </Link>
+        
+        
+           
+        </div>
+    </header>
+    )
+
+}
+
+export default Navbar;
