@@ -9,7 +9,6 @@ const EvtDetails = ({evt}) =>{
     const [contactName,setConName] = useState('');
     const [contactEmail,setConEmail] = useState('');
     const [clubName,setClubName] = useState('');
-    const [error,setError] = useState(null);
 
     useEffect(() => {
         const getUTCDate = (date) => date.toISOString();
