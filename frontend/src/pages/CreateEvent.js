@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const CreateEvent = () =>{
     const [eventName, setEventName] = useState('');
@@ -9,6 +9,23 @@ const CreateEvent = () =>{
     const [contactEmail,setConEmail] = useState('');
     const [clubName,setClubName] = useState('');
     const [error,setError] = useState(null);
+    const [clubs,setClubs] = useState(null);
+    const [clubId,setClubId] = useState('');
+
+    useEffect(() => {
+        const fetchClubs = async() =>{
+            const response = await fetch('http://localhost:4000/api/club');
+            const json = await response.json();
+            console.log("here",json)
+            setClubs(json);
+            // setClubs(body.map(item => item.clubName));
+            // console.log(body.map(item => item.clubName))
+        }
+        fetchClubs();
+        
+    }, []);
+
+  
 
     const submitForm = async(e) =>{
         e.preventDefault();
@@ -22,10 +39,19 @@ const CreateEvent = () =>{
             endTime: endTime,
             contactName: contactName,
             contactEmail: contactEmail,
-            club: clubName
+            club: clubId 
         };
 
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api',{
+        console.log(event.eventName);
+        console.log(event.startTime);
+        console.log(event.endTime);
+        console.log(event.contactName);
+        console.log(event.contactEmail);
+        console.log(event.club);
+
+        //http://localhost:4000/api/users/
+        //https://gatherinfaith-backend.herokuapp.com/api
+        const response = await fetch('http://localhost:4000/api/',{
             method:'POST',
             body: JSON.stringify(event),
             headers:{
@@ -34,6 +60,7 @@ const CreateEvent = () =>{
         });
 
         const json = await response.json();
+      
         if(!response.ok){
             
             setError(json.error);
@@ -46,6 +73,7 @@ const CreateEvent = () =>{
             setConName('');
             setConEmail('');
             setClubName('');
+            setClubId('');
             setError(null);
             console.log("New event added");
         }
@@ -53,7 +81,7 @@ const CreateEvent = () =>{
 
     }
 
-    
+
 
     return (<div>
         
@@ -100,11 +128,26 @@ const CreateEvent = () =>{
             onChange = {(e)=>setConEmail(e.target.value)}
             />
               <label>Club Name</label>
-            <input 
+            {/* <input 
             type="text"
             value={clubName}
             onChange = {(e)=>setClubName(e.target.value)}
-            />
+            /> */}
+            <select id="clubList" 
+            value={clubName}
+            onChange = {
+                (e)=>{
+                    const option = e.target.options[e.target.selectedIndex];
+                    console.log("id",option.id);
+                    setClubId(option.id)
+                    setClubName(option.value);
+                }
+                }>
+               {clubs && clubs.map((club)=>(
+
+                   <option key={club._id} id={club._id}>{club.clubName}</option>
+               ))}
+            </select>
 
         <button> create </button>
            

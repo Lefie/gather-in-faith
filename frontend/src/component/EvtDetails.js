@@ -1,33 +1,37 @@
 import { useEffect, useState } from "react";
 
 const EvtDetails = ({evt}) =>{
+
     const [isEditing,setEditing] = useState(false);
-    const [eventName, setEventName] = useState('');
-    const [eventDate,setEventDate] = useState('');
-    const [eventStart,setStart] = useState('');
-    const [eventEnd,setEnd] = useState('');
-    const [contactName,setConName] = useState('');
-    const [contactEmail,setConEmail] = useState('');
-    const [clubName,setClubName] = useState('');
+    const [eventName, setEventName] = useState(evt.eventName);
+    const [eventDate,setEventDate] = useState((new Date(evt.startTime)).toISOString().substring(0, 10));
+    const [eventStart,setStart] = useState((new Date(evt.startTime)).toISOString().substring(11, 19));
+    const [eventEnd,setEnd] = useState((new Date(evt.endTime)).toISOString().substring(11, 19));
+    const [contactName,setConName] = useState(evt.contactName);
+    const [contactEmail,setConEmail] = useState(evt.contactEmail);
+    const [clubName,setClubName] = useState(evt.club.clubName);
+    const [clubId,setClubId] = useState(evt.club._id);
+    const [clubs,setClubs] = useState(null);
+
+  
 
     useEffect(() => {
-        const getUTCDate = (date) => date.toISOString();
+        const fetchClubs = async() =>{
+            const response = await fetch('http://localhost:4000/api/club');
+            const json = await response.json();
+            console.log("here",json)
+            setClubs(json);
+            // setClubs(body.map(item => item.clubName));
+            // console.log(body.map(item => item.clubName))
+        }
+        fetchClubs();
+        
+    }, []);
 
-        const startDate = getUTCDate(new Date(evt.startTime));
-        const endDate = getUTCDate(new Date(evt.endTime));
 
-        const dateString = startDate.substring(0, 10);
-        const startTimeString = startDate.substring(11, 19)
-        const endTimeString = endDate.substring(11, 19)
+    
 
-        setEventName(evt.eventName);
-        setConName(evt.contactName);
-        setClubName(evt.club);
-        setConEmail(evt.contactEmail);
-        setEventDate(dateString);
-        setStart(startTimeString);
-        setEnd(endTimeString);
-    }, [])
+ 
 
     const updateEvent = async(e) => {
         e.preventDefault();
@@ -40,10 +44,19 @@ const EvtDetails = ({evt}) =>{
             endTime: endTime,
             contactName: contactName,
             contactEmail: contactEmail,
-            club: clubName
+            club: clubId
         };
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/${evt._id}`,{
+        console.log(eventName);
+        console.log(startTime);
+        console.log(endTime);
+        console.log(contactName);
+        console.log(contactEmail);
+        console.log(clubId);
+
+        //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
+
+        const response = await fetch(`http://localhost:4000/api/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(event),
             headers:{
@@ -51,14 +64,11 @@ const EvtDetails = ({evt}) =>{
             }
         });
 
+        // const json = await response.json();
+        // console.log(json);
+
         setEditing(false);
-        
-        evt.eventName = eventName;
-        evt.startTime = `${eventDate.toString()}T${eventStart.toString()}Z`;
-        evt.endTime = `${eventDate.toString()}T${eventEnd.toString()}Z`;
-        evt.contactName = contactName;
-        evt.contactEmail = contactEmail;
-        evt.club = clubName;
+      
     }
 
     return (
@@ -107,25 +117,48 @@ const EvtDetails = ({evt}) =>{
             />
             <br/>
               <label>Club Name</label>
-            <input 
+            {/* <input 
             type="text"
             value={clubName}
             onChange = {(e)=>setClubName(e.target.value)}
-            />
+            /> */}
+            <select id="clubList" 
+            value={clubName}
+            onChange = {
+                (e)=>{
+                    // const option = document.querySelector(`#${e.target.id}`);
+                    const option = e.target.options[e.target.selectedIndex];
+                    console.log(option);
+                    
+                    setClubId(option.id)
+                    console.log("id",option.id);
+                    setClubName(option.value);
+                    console.log(option.value)
+                }
+                }>
+               {clubs && clubs.map((club)=>(
+
+                   <option key={club._id} id={club._id}>{club.clubName}</option>
+               ))}
+            </select>
+
             <br/>
             <button onClick={updateEvent}> update </button>
             <br/><br/>
             </div>
             }   
+
+            {/* viewing events from the database (not editing) */}
             {!isEditing &&
                 <div>
-                    <h4 style={{display: "inline-block"}}>{evt.eventName}</h4>
+                    <h4 style={{display: "inline-block"}}>{eventName}</h4>
                     <button onClick={() => setEditing(true)}>Edit</button>
-                    <p>start time: {evt.startTime}</p>
-                    <p>end time: {evt.endTime}</p>
-                    <p>Contact Name: {evt.contactName}</p>
-                    <p>Contact Email : {evt.contactEmail}</p>
-                    <p>Club Name : {evt.club}</p>
+                    <p>start time: {eventStart}</p>
+                    <p>end time: {eventEnd}</p>
+                    <p>Contact Name: {contactName}</p>
+                    <p>Contact Email : {contactEmail}</p>
+                    <p>Club Name : {clubName}</p>
+                   
                 </div>
             }
 

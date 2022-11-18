@@ -2,6 +2,7 @@ import express from 'express';
 import * as dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import eventRouter  from './routes/events.mjs';
+import clubRouter from './routes/clubs.mjs';
 import cors from "cors";
 
 
@@ -15,12 +16,13 @@ app.use(cors())
 
 const eventModel = mongoose.model('Event');
 
+
 app.use((req,res,next)=>{
     console.log(req.method, req.path)
     next();
 });
 
-app.use('/api', eventRouter);
+app.use('/api', eventRouter,clubRouter);
 
 
 

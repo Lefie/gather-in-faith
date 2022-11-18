@@ -1,16 +1,25 @@
-import '../models/eventModel.mjs';
+import '../models/dbs.mjs';
 import mongoose from 'mongoose';
 import express, { application } from 'express';
 
 const router = express.Router();
 const Evt = mongoose.model('Event');
+const Club = mongoose.model('Club');
 
 router.get("/",(req,res)=>{
-    Evt.find({},(err,events)=>{
-        if(err){
+
+    Evt.find().populate("club").exec((err,events)=>{
+        if (err){
             res.status(400).json({error:err.message});
         }
+
         res.status(200).json(events);
+       events.map((event)=>{
+        if(event.club){
+            console.log(event.club.clubName);
+        }
+        });
+        
     })
 });
 
@@ -23,6 +32,10 @@ router.post("/",(req,res)=>{
         contactEmail,
         club,
     } = req.body;
+
+    console.log(req.body);
+
+    
     Evt.create({ 
         eventName,
         startTime,
@@ -72,17 +85,18 @@ router.patch('/:id',(req,res)=>{
         return res.status(404).json({error:"event not found"})
     }
 
-    const event = Evt.findByIdAndUpdate({_id:id},{...req.body},(err,data)=>{
+     Evt.findByIdAndUpdate({_id:id},{...req.body}).populate("club").exec((err,data)=>{
         if(err){
             res.status(400).json({error: err.message});
             return;
         }
+     
         res.status(200).json(data);
+        
+        
     });
 
-    if(!event){
-        return res.status(404).json({error:"No such event"});
-}
+  
 
 })
 
