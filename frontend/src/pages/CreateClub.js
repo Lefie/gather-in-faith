@@ -11,7 +11,7 @@ const CreateClub = () =>{
     const [clubDescription,setClubDescription] = useState('');
     const [clubDenomination,setClubDenomination] = useState('');
     const [clubAudience,setClubAudience] =useState(options[0].label); 
-
+    const [error,setError] = useState(null);
 
     
 
@@ -37,7 +37,19 @@ const CreateClub = () =>{
         });
 
         const json = await response.json();
-        console.log(json);
+        if(!response.ok){
+            
+            setError(json.error);
+        }
+        if(response.ok){
+            setClubName('');
+            setClubDescription('');
+            setClubDenomination('');
+            setClubAudience(options[0].label);
+            setError(null);
+            console.log("New club added");
+        }
+     
 
     }
 

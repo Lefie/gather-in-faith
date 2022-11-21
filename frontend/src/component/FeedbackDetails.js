@@ -1,0 +1,177 @@
+import { useEffect, useState } from "react";
+
+const FeedbackDetails = ({feedback}) =>{
+    const options = [
+        {label:"choose",value:false},
+        {label:"no",value:false},
+        {label:"yes",value:true},
+    ];
+
+    const [isEditing,setEditing] = useState(false);
+    const [eventName,setEventName] = useState(feedback.event.eventName);
+    const [eventID,setEventID] = useState(feedback.event._id);
+    const [rating,setRating]= useState(feedback.rating);
+    const [comment,setComment] = useState(feedback.comment);
+    const [isChristian,setChristian] = useState(feedback.isChristian);
+    const [isMember,setMember] = useState(feedback.isMember);
+    const [allEvents,setAllEvents] = useState([]);
+    const [christianText,setChristianText] = useState(options[0].label);
+    const [memberText,setmemberText] = useState(options[0].label);
+
+    useEffect(()=>{
+        //console.log(christianText);
+        console.log(isChristian);
+
+    },[])
+    
+   
+    
+
+    useEffect(() => {
+        const fetchEvts = async() =>{
+            const response = await fetch('http://localhost:4000/api/');
+            const json = await response.json();
+            setAllEvents(json);
+           
+           
+        }
+        fetchEvts();       
+
+    }, []);
+
+    const updateFeedback = async(e) =>{
+        e.preventDefault();
+        const feedbackObj = {
+            eventName:eventID,
+            rating,
+            comment,
+            isChristian,
+            isMember
+        }
+
+        console.log(feedbackObj);
+
+
+        const response = await fetch(`http://localhost:4000/api/updateFeedback/${feedback._id}`,{
+            method:'PATCH',
+            body: JSON.stringify(feedbackObj),
+            headers:{
+                'Content-Type' : "application/json"
+            }
+        });
+
+        
+
+        setEditing(false);
+
+    
+    }
+
+
+    return(
+        <div>{isEditing &&
+            <div>
+                <label>Select an event</label>
+        <select 
+        value = {eventName}
+        onChange={(e)=>{ 
+            const option = e.target.options[e.target.selectedIndex];
+            console.log(option.id,option.value)
+            setEventID(option.id);
+            setEventName(option.value);
+         }
+        }
+        > 
+          <option value="choose an event">choose an event</option>
+        {allEvents && allEvents.map((event)=>{
+          
+            return <option key={event._id} id={event._id}> {event.eventName}</option>
+        }
+        )}
+        </select> 
+        <br/>
+
+        <label>Are you a Christian ? </label>
+        <select 
+        value={christianText}
+        onChange={(e)=>{
+         
+            const option = e.target.options[e.target.selectedIndex];
+            console.log(option);
+            setChristian(option.id);
+            setChristianText(option.label);
+
+            
+        }} >
+           {options && options.map((option)=>{
+            return <option key = {option.label} id={`${option.value}`} value={option.label}>{option.label}</option>
+
+           })}
+
+        </select>
+        <br/>
+        <label>Are you a member of any Christian club on campus ? </label>
+        <select 
+        value={memberText}
+        onChange={(e)=>{
+            const option = e.target.options[e.target.selectedIndex];
+            setMember(option.id);
+            setmemberText(option.label);
+            
+        }} >
+           
+           {options && options.map((option)=>{
+            return <option key = {option.label} id={`${option.value}`} value={option.label}>{option.label}</option>
+
+           })}
+           
+        </select>
+       
+        <br/>
+
+        <label>Rate your experience with this event on a scale of 1 to 10 </label>
+        <input 
+        type="Number"
+        min="0"
+        max="10"
+        value={rating}
+        onChange={(e)=>{
+            setRating(e.target.value)}}
+        />
+        <br/>
+
+        <label>Write your feedback here</label>
+        <input 
+        type="text"
+        value={comment}
+        onChange={(e)=>{setComment(e.target.value)}}
+        />
+        <br/>
+
+        <button onClick={updateFeedback}>Update Feedback </button>
+
+
+            </div>
+            }
+
+
+
+             {!isEditing &&
+                <div>
+                    <h4 style={{display: "inline-block"}}>{eventName}</h4>
+                    <button onClick={() => setEditing(true)}>Edit</button>
+                    <p>event rating : {rating}</p>
+                    <p>event feedback : {comment}</p>
+                    <p>User is a christian : {`${isChristian}`}</p>
+                    <p>User is a member of a Christian club on campus:  {`${isMember}`}</p>
+                </div>
+            }
+
+        </div>
+    );
+
+
+
+}
+
+export default FeedbackDetails;

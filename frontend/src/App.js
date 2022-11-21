@@ -7,6 +7,8 @@ import CreateEvent from './pages/CreateEvent';
 import ViewEvent from './pages/ViewEvent';
 import CreateClub from './pages/CreateClub';
 import ViewClub from './pages/ViewClub';
+import CreateFeedback from './pages/CreateFeedback';
+import ViewFeedback from './pages/ViewFeedback';
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
       <Route path='viewevent' element = {<ViewEvent />} />
       <Route path='registerClub'element = {< CreateClub/> } />
       <Route path='viewClubs'element = {< ViewClub/> } />
+      <Route path='createFeedback'element = {< CreateFeedback/> } />
+      <Route path="viewFeedback" element = { <ViewFeedback />} />
       </Routes>
       </BrowserRouter>
     </div>

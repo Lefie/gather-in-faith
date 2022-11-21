@@ -151,8 +151,9 @@ const CreateEvent = () =>{
             value={clubName}
             onChange = {
                 (e)=>{
+                    console.log(e.target.options);
                     const option = e.target.options[e.target.selectedIndex];
-                    console.log("id",option.id);
+                    console.log("id",option.value);
                     setClubId(option.id)
                     setClubName(option.value);
                 }

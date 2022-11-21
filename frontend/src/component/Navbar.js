@@ -21,6 +21,12 @@ const Navbar = () =>{
         <Link to ="/viewClubs">
             <h4 className = "page"> View clubs</h4>
         </Link>
+        <Link to ="/createFeedback">
+            <h4 className = "page"> Submit a feedback form !</h4>
+        </Link>
+        <Link to="/viewFeedback">
+            <h4 className="page"> View feedbacks!</h4>
+        </Link>
         
         
            

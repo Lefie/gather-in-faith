@@ -29,9 +29,11 @@ const userSchema = new mongoose.Schema({
 
 //schema for feedback 
 const feedbackSchema = new mongoose.Schema({
-    event: {type:Schema.Types.ObjectId,ref:'Event'},
+    event: {type:Schema.Types.ObjectId,ref:'Event',required:true},
     rating:{type:Number,required:true},
-    comment: {type:String,required:true}
+    comment: {type:String,required:true},
+    isChristian:{type:Boolean,default:false},
+    isMember:{type:Boolean,default:false}
 
 });
 

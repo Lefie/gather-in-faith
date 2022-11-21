@@ -16,8 +16,8 @@ router.get("/getFeedback",(req,res)=>{
 
 
 router.post("/createFeedback",(req,res)=>{
-    const {event,rating,comment} = req.body;
-    Feedback.create({event,rating,comment},(err,feedback)=>{
+    const {event,rating,comment,isChristian,isMember} = req.body;
+    Feedback.create({event,rating,comment,isChristian,isMember},(err,feedback)=>{
         if(err){
             res.status(400).json({error:err.message});
         }
