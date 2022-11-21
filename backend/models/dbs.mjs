@@ -3,6 +3,7 @@ import mongoose, { model, Schema } from 'mongoose';
 
 const eventSchema = new mongoose.Schema({
     eventName : {type:String,required:true},
+    eventDescription:{type:String},
     startTime: {type:Date}, //todo: add required true
     endTime: {type:Date},
     contactName: {type:String,required:true},

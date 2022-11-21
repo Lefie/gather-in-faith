@@ -27,6 +27,7 @@ router.get("/",(req,res)=>{
 router.post("/",(req,res)=>{
     const {
         eventName,
+        eventDescription,
         startTime,
         endTime,
         contactName,
@@ -39,6 +40,7 @@ router.post("/",(req,res)=>{
     
     Evt.create({ 
         eventName,
+        eventDescription,
         startTime,
         endTime,
         contactName,

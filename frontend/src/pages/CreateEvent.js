@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 const CreateEvent = () =>{
     const [eventName, setEventName] = useState('');
+    const [eventDescription,setEventDescription] = useState('');
     const [eventDate,setEventDate] = useState('');
     const [eventStart,setStart] = useState('');
     const [eventEnd,setEnd] = useState('');
@@ -34,6 +35,7 @@ const CreateEvent = () =>{
 
         const event = {
             eventName: eventName,
+            eventDescription:eventDescription,
             startTime: startTime,
             endTime: endTime,
             contactName: contactName,
@@ -66,6 +68,7 @@ const CreateEvent = () =>{
         }
         if(response.ok){
             setEventName('');
+            setEventDescription('');
             setEventDate('');
             setStart('');
             setEnd('');
@@ -93,18 +96,32 @@ const CreateEvent = () =>{
             value={eventName}
             onChange = {(e)=>setEventName(e.target.value)}
             />
+          <br/>
+        <label>Event Description</label>
+            <input 
+            type="text"
+            value={eventDescription}
+            onChange = {(e)=>setEventDescription(e.target.value)}
+            />
+
+        <br/>
+
            <label>Event date</label>
             <input
             type="date" 
             value={eventDate}
             onChange = {(e)=>setEventDate(e.target.value)}
             />
-        
+
+        <br/>
+    
         <label>Event start time</label>
             <input
             type="time"
             value={eventStart}
             onChange = {(e)=>setStart(e.target.value)} />
+
+        <br/>
         
         <label>Event end time</label>
             <input
@@ -112,6 +129,7 @@ const CreateEvent = () =>{
             value={eventEnd}
             onChange = {(e)=>setEnd(e.target.value)}
              />
+             <br/>
 
 
           <label>Contact Name</label>
@@ -120,12 +138,14 @@ const CreateEvent = () =>{
             value={contactName}
             onChange = {(e)=>setConName(e.target.value)}
             />
+            <br/>
               <label>Contact Email</label>
             <input 
             type="text"
             value={contactEmail}
             onChange = {(e)=>setConEmail(e.target.value)}
             />
+            <br/>
               <label>Club Name</label>
             <select id="clubList" 
             value={clubName}
@@ -142,6 +162,7 @@ const CreateEvent = () =>{
                     return <option key={club._id} id={club._id}>{club.clubName}</option>
                 })}
             </select>
+            <br/>
 
         <button> create </button>
            

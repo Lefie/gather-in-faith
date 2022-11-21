@@ -4,6 +4,7 @@ const EvtDetails = ({evt}) =>{
 
     const [isEditing,setEditing] = useState(false);
     const [eventName, setEventName] = useState(evt.eventName);
+    const [eventDescription,setEventDescription] = useState(evt.eventDescription);
     const [eventDate,setEventDate] = useState((new Date(evt.startTime)).toISOString().substring(0, 10));
     const [eventStart,setStart] = useState((new Date(evt.startTime)).toISOString().substring(11, 19));
     const [eventEnd,setEnd] = useState((new Date(evt.endTime)).toISOString().substring(11, 19));
@@ -40,6 +41,7 @@ const EvtDetails = ({evt}) =>{
         const endTime = `${eventDate.toString()}T${eventEnd.toString()}Z`;
         const event = {
             eventName: eventName,
+            eventDescription:eventDescription,
             startTime: startTime,
             endTime: endTime,
             contactName: contactName,
@@ -80,6 +82,13 @@ const EvtDetails = ({evt}) =>{
             type="text"
             value={eventName}
             onChange = {(e)=>setEventName(e.target.value)}
+            />
+            <br/>
+            <label>Event Description</label>
+            <input 
+            type="text"
+            value={eventDescription}
+            onChange = {(e)=>setEventDescription(e.target.value)}
             />
             <br/>
            <label>Event date</label>
@@ -153,6 +162,7 @@ const EvtDetails = ({evt}) =>{
                 <div>
                     <h4 style={{display: "inline-block"}}>{eventName}</h4>
                     <button onClick={() => setEditing(true)}>Edit</button>
+                    <p>event Description: {eventDescription}</p>
                     <p>start time: {eventStart}</p>
                     <p>end time: {eventEnd}</p>
                     <p>Contact Name: {contactName}</p>
