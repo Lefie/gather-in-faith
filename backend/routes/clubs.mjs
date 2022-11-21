@@ -5,8 +5,9 @@ import express, { application } from 'express';
 const router = express.Router();
 const Club = mongoose.model('Club');
 
-router.get("/club", (req, res) => {
-    Club.find({}, (err,clubs)=>{
+router.get("/getClubs", (req, res) => {
+
+    Club.find().exec((err,clubs)=>{
         if(err){
             res.status(400).json({error:err.message});
         }
@@ -14,25 +15,67 @@ router.get("/club", (req, res) => {
     })
 })
 
-router.post("/club/create",(req,res)=>{
-    const {clubName,chaplainName,studentLeader} = req.body;
-    Club.create({ 
+router.post("/createClub",(req,res)=>{
+    const {
         clubName,
-        chaplainName,
-        studentLeader
-        
-    },(err,club)=>{
+        clubDescription,
+        clubDenomination,
+        clubAudience} =req.body;
+
+    Club.create({clubName,
+        clubDescription,
+        clubDenomination,
+        clubAudience},(err,club)=>{
+            if(err){
+                console.log("something is wrong");
+                res.status(400).json({error:err.message});
+                return;
+            }
+            console.log(club);
+            res.status(200).json(club);
+
+        })
+})
+
+router.delete("/deleteClub/:id",(req,res)=>{
+    const {id} = req.params;
+   
+    if(!mongoose.Types.ObjectId.isValid(id)){
+        return res.status(404).json({error:"club not found"})
+    }
+
+    Club.findOneAndDelete({_id:id},(err,data)=>{
         if(err){
-            console.log("something is wrong");
             res.status(400).json({error:err.message});
             return;
         }
-        console.log(club);
-        res.status(200).json(club);
+        console.log("Event to delete");
+        res.status(200).json(data);
 
     });
 
-
+    
 })
+
+router.patch("/updateClub/:id",(req,res)=>{
+    
+    const {id} = req.params;
+    if(!mongoose.Types.ObjectId.isValid(id)){
+        return res.status(404).json({error:"club not found"})
+    }
+
+     Club.findByIdAndUpdate({_id:id},{...req.body}).exec((err,data)=>{
+        if(err){
+            res.status(400).json({error: err.message});
+            return;
+        }
+     
+        res.status(200).json(data);
+        
+    });
+    
+});
+
+
 
 export default router;

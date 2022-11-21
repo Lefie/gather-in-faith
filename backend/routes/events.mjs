@@ -5,10 +5,11 @@ import express, { application } from 'express';
 const router = express.Router();
 const Evt = mongoose.model('Event');
 const Club = mongoose.model('Club');
+const User = mongoose.model('User');
 
 router.get("/",(req,res)=>{
 
-    Evt.find().populate("club").exec((err,events)=>{
+    Evt.find().populate('club').exec((err,events)=>{
         if (err){
             res.status(400).json({error:err.message});
         }
@@ -59,7 +60,7 @@ router.delete('/:id',(req,res)=>{
         return res.status(404).json({error:"event not found"})
     }
 
-    const event = Evt.findOneAndDelete({_id:id},(err,data)=>{
+    Evt.findOneAndDelete({_id:id},(err,data)=>{
         if(err){
             res.status(400).json({error:err.message});
             return;
@@ -69,10 +70,7 @@ router.delete('/:id',(req,res)=>{
 
     });
 
-    if(!event) { 
-        res.status(404).json({message:"event does not exist "});
-
-    }
+    
 
 
 });
@@ -96,7 +94,6 @@ router.patch('/:id',(req,res)=>{
         
     });
 
-  
 
 })
 

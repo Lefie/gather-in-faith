@@ -3,6 +3,8 @@ import * as dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import eventRouter  from './routes/events.mjs';
 import clubRouter from './routes/clubs.mjs';
+import userRouter from './routes/users.mjs';
+import feedbackRouter from './routes/feedback.mjs';
 import cors from "cors";
 
 
@@ -22,7 +24,7 @@ app.use((req,res,next)=>{
     next();
 });
 
-app.use('/api', eventRouter,clubRouter);
+app.use('/api', eventRouter,clubRouter,userRouter,feedbackRouter);
 
 
 

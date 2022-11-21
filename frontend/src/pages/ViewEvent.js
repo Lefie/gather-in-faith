@@ -18,7 +18,7 @@ const ViewEvent = () =>{
 
 
     },[]);
-    console.log(events);
+    
 
     // https://gatherinfaith-backend.herokuapp.com/api/${event._id}
     const deleteEvent = async(event) => {
@@ -41,12 +41,10 @@ const ViewEvent = () =>{
             return <div key={event._id}>
                 <button onClick={() => deleteEvent(event)}>X</button>
                 <EvtDetails evt={event} />
-         
                 </div>
             })}
         </div>
     </div>);
-
 }
 
 export default ViewEvent;

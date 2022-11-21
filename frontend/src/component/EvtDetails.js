@@ -17,7 +17,7 @@ const EvtDetails = ({evt}) =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club');
+            const response = await fetch('http://localhost:4000/api/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);

@@ -14,12 +14,11 @@ const CreateEvent = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club');
+            const response = await fetch('http://localhost:4000/api/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
-            // setClubs(body.map(item => item.clubName));
-            // console.log(body.map(item => item.clubName))
+           
         }
         fetchClubs();
         
@@ -128,11 +127,6 @@ const CreateEvent = () =>{
             onChange = {(e)=>setConEmail(e.target.value)}
             />
               <label>Club Name</label>
-            {/* <input 
-            type="text"
-            value={clubName}
-            onChange = {(e)=>setClubName(e.target.value)}
-            /> */}
             <select id="clubList" 
             value={clubName}
             onChange = {
@@ -143,10 +137,10 @@ const CreateEvent = () =>{
                     setClubName(option.value);
                 }
                 }>
-               {clubs && clubs.map((club)=>(
+               {clubs && clubs.map((club)=>{
 
-                   <option key={club._id} id={club._id}>{club.clubName}</option>
-               ))}
+                    return <option key={club._id} id={club._id}>{club.clubName}</option>
+                })}
             </select>
 
         <button> create </button>
