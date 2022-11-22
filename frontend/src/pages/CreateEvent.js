@@ -15,7 +15,7 @@ const CreateEvent = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/getClubs');
+            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
@@ -50,9 +50,9 @@ const CreateEvent = () =>{
         console.log(event.contactEmail);
         console.log(event.club);
 
-        //http://localhost:4000/api/users/
+        //https://gatherinfaith-backend.herokuapp.com/api/users/
         //https://gatherinfaith-backend.herokuapp.com/api
-        const response = await fetch('http://localhost:4000/api/',{
+        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/',{
             method:'POST',
             body: JSON.stringify(event),
             headers:{

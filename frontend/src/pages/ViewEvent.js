@@ -4,10 +4,10 @@ import EvtDetails from '../component/EvtDetails';
 const ViewEvent = () =>{
     const [events, setEvents] = useState([]);
     useEffect(()=>{
-        //http://localhost:4000/api/
+        //https://gatherinfaith-backend.herokuapp.com/api/
         // https://gatherinfaith-backend.herokuapp.com/api
         const fetchEvts = async() =>{
-            const resp = await fetch("http://localhost:4000/api/");
+            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/");
             const json = await resp.json();
             if(resp.ok){
                 setEvents(json);
@@ -22,7 +22,7 @@ const ViewEvent = () =>{
 
     // https://gatherinfaith-backend.herokuapp.com/api/${event._id}
     const deleteEvent = async(event) => {
-        const response = await fetch(`http://localhost:4000/api/${event._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/${event._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json"

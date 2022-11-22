@@ -18,7 +18,7 @@ const EvtDetails = ({evt}) =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/getClubs');
+            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
@@ -58,7 +58,7 @@ const EvtDetails = ({evt}) =>{
 
         //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
 
-        const response = await fetch(`http://localhost:4000/api/${evt._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(event),
             headers:{

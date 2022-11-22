@@ -29,7 +29,7 @@ const FeedbackDetails = ({feedback}) =>{
 
     useEffect(() => {
         const fetchEvts = async() =>{
-            const response = await fetch('http://localhost:4000/api/');
+            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/');
             const json = await response.json();
             setAllEvents(json);
            
@@ -52,7 +52,7 @@ const FeedbackDetails = ({feedback}) =>{
         console.log(feedbackObj);
 
 
-        const response = await fetch(`http://localhost:4000/api/updateFeedback/${feedback._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/updateFeedback/${feedback._id}`,{
             method:'PATCH',
             body: JSON.stringify(feedbackObj),
             headers:{

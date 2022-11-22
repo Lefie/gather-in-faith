@@ -6,7 +6,7 @@ const ViewClub = () => {
     const [clubs,setClubs] = useState([]);
     useEffect(()=>{
         const fetchClubs = async() =>{
-            const resp = await fetch("http://localhost:4000/api/getClubs");
+            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/getClubs");
             const json = await resp.json();
             if(resp.ok){
                 setClubs(json);
@@ -16,7 +16,7 @@ const ViewClub = () => {
     },[])
 
     const deleteClub = async(event) => {
-        const response = await fetch(`http://localhost:4000/api/deleteClub/${event._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/deleteClub/${event._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json"
