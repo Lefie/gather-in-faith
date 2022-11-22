@@ -122,5 +122,5 @@ Site map
 ## Annotations / References Used
 1. [dotenv](https://www.npmjs.com/package/dotenv) 
 2. [tutorial on react.js](https://reactjs.org/) 
-3.[DaisyUI](https://daisyui.com/)
+3. [DaisyUI](https://daisyui.com/)
 
