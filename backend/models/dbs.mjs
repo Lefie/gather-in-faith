@@ -1,9 +1,12 @@
 import mongoose, { model, Schema } from 'mongoose';
+import validator from 'validator';
+import bcrypt from "bcrypt";
+
 
 
 const eventSchema = new mongoose.Schema({
     eventName : {type:String,required:true},
-    eventDescription:{type:String},
+    eventDescription:{type:String,required:true},
     startTime: {type:Date}, //todo: add required true
     endTime: {type:Date},
     contactName: {type:String,required:true},
@@ -21,9 +24,18 @@ const clubSchema = new mongoose.Schema({
 
 const userSchema = new mongoose.Schema({
     userType:{type:String,enum:['chaplain','student','student leader'],required:true},
-    fullname:{type:String,required:true},
-    email:{type:String},
-    password:{type:String, required:true},
+    fullname:{type:String,required:true,unique:true},
+    email:{type:String,
+        required:[true,"An email is required"],
+        unique:true,
+        validate:[validator.isEmail,"Enter a valid email"]
+    
+    },
+    password:{
+        type:String, 
+        required:[true,"please enter a password"],
+        minlength:[6,"Min length is 6"]
+    },
     club:{type:Schema.Types.ObjectId,ref:'Club'},
 })
 
@@ -37,10 +49,24 @@ const feedbackSchema = new mongoose.Schema({
 
 });
 
+userSchema.post('save',function(user,next){
+    console.log("new user was created and saved",user)
+    next();
+})
+
+//hash password
+userSchema.pre('save',async function(next){
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password,salt)
+    next();
+})
+
 
 
 mongoose.model('Club',clubSchema);
 mongoose.model('Event',eventSchema); //collection
 mongoose.model('User',userSchema);
 mongoose.model('Feedback',feedbackSchema);
+
+
 

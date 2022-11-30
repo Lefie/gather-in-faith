@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 const CreateEvent = () =>{
-    const [eventName, setEventName] = useState('');
+    const [eventName, setEventName] = useState();
     const [eventDescription,setEventDescription] = useState('');
     const [eventDate,setEventDate] = useState('');
     const [eventStart,setStart] = useState('');
@@ -15,7 +15,7 @@ const CreateEvent = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/getClubs');
+            const response = await fetch('http://localhost:4000/api/club/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
@@ -52,7 +52,7 @@ const CreateEvent = () =>{
 
         //https://gatherinfaith-backend.herokuapp.com/api/users/
         //https://gatherinfaith-backend.herokuapp.com/api
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/',{
+        const response = await fetch('http://localhost:4000/api/event',{
             method:'POST',
             body: JSON.stringify(event),
             headers:{
@@ -158,6 +158,9 @@ const CreateEvent = () =>{
                     setClubName(option.value);
                 }
                 }>
+
+                <option key='0' id='0'>Choose a club</option>
+
                {clubs && clubs.map((club)=>{
 
                     return <option key={club._id} id={club._id}>{club.clubName}</option>

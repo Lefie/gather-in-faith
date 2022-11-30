@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 
 const EvtDetails = ({evt}) =>{
+    console.log("view",evt.club);
+   
+    
 
     const [isEditing,setEditing] = useState(false);
     const [eventName, setEventName] = useState(evt.eventName);
@@ -10,15 +13,22 @@ const EvtDetails = ({evt}) =>{
     const [eventEnd,setEnd] = useState((new Date(evt.endTime)).toISOString().substring(11, 19));
     const [contactName,setConName] = useState(evt.contactName);
     const [contactEmail,setConEmail] = useState(evt.contactEmail);
-    const [clubName,setClubName] = useState(evt.club.clubName);
-    const [clubId,setClubId] = useState(evt.club._id);
+    const [clubName,setClubName] = useState(()=>{
+        if(evt.club){
+            return evt.club.clubName;
+    }}); //evt.club.clubName
+
+    const [clubId,setClubId] = useState(()=>{
+        if(evt.club){
+            return evt.club._id;
+    }});
     const [clubs,setClubs] = useState(null);
 
   
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/getClubs');
+            const response = await fetch('http://localhost:4000/api/club/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
@@ -58,7 +68,7 @@ const EvtDetails = ({evt}) =>{
 
         //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/${evt._id}`,{
+        const response = await fetch(`http://localhost:4000/api/event/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(event),
             headers:{
@@ -158,7 +168,7 @@ const EvtDetails = ({evt}) =>{
             }   
 
             {/* viewing events from the database (not editing) */}
-            {!isEditing &&
+            {!isEditing && evt.club && (
                 <div>
                     <h4 style={{display: "inline-block"}}>{eventName}</h4>
                     <button onClick={() => setEditing(true)}>Edit</button>
@@ -170,6 +180,7 @@ const EvtDetails = ({evt}) =>{
                     <p>Club Name : {clubName}</p>
                    
                 </div>
+            )
             }
 
         </div>

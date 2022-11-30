@@ -9,6 +9,8 @@ import CreateClub from './pages/CreateClub';
 import ViewClub from './pages/ViewClub';
 import CreateFeedback from './pages/CreateFeedback';
 import ViewFeedback from './pages/ViewFeedback';
+import SignUp from './pages/SignUp';
+import LogIn from './pages/LogIn';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
       <Route path='viewClubs'element = {< ViewClub/> } />
       <Route path='createFeedback'element = {< CreateFeedback/> } />
       <Route path="viewFeedback" element = { <ViewFeedback />} />
+      <Route path="signup" element = {<SignUp />}/>
+      <Route path="login" element = {<LogIn />}/>
       </Routes>
       </BrowserRouter>
     </div>

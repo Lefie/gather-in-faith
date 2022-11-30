@@ -23,7 +23,7 @@ const CreateFeedback = () =>{
        //fetch a list of events
        useEffect(()=>{
         const fetchEvents = async() =>{
-            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/");
+            const response = await fetch("http://localhost:4000/api/event");
             const json = await response.json();
             setAllEvents(json);
         }
@@ -48,7 +48,7 @@ const CreateFeedback = () =>{
 
         console.log(feedbackObj);
 
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/createFeedback',{
+        const response = await fetch('http://localhost:4000/api/feedback/createFeedback',{
             method:'POST',
             body: JSON.stringify(feedbackObj),
             headers:{

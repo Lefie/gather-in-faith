@@ -7,9 +7,21 @@ const FeedbackDetails = ({feedback}) =>{
         {label:"yes",value:true},
     ];
 
+    console.log("view feedback event",feedback.event);
+
     const [isEditing,setEditing] = useState(false);
-    const [eventName,setEventName] = useState(feedback.event.eventName);
-    const [eventID,setEventID] = useState(feedback.event._id);
+    const [eventName,setEventName] = useState(
+        ()=>{
+            if(feedback.event){
+                return feedback.event.eventName;
+            }
+            });
+
+    const [eventID,setEventID] = useState( ()=>{ 
+        if(feedback.event){
+        return feedback.event._id;
+    }});
+
     const [rating,setRating]= useState(feedback.rating);
     const [comment,setComment] = useState(feedback.comment);
     const [isChristian,setChristian] = useState(feedback.isChristian);
@@ -29,7 +41,7 @@ const FeedbackDetails = ({feedback}) =>{
 
     useEffect(() => {
         const fetchEvts = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/');
+            const response = await fetch('http://localhost:4000/api/event');
             const json = await response.json();
             setAllEvents(json);
            
@@ -42,7 +54,7 @@ const FeedbackDetails = ({feedback}) =>{
     const updateFeedback = async(e) =>{
         e.preventDefault();
         const feedbackObj = {
-            eventName:eventID,
+            event:eventID,
             rating,
             comment,
             isChristian,
@@ -52,13 +64,16 @@ const FeedbackDetails = ({feedback}) =>{
         console.log(feedbackObj);
 
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/updateFeedback/${feedback._id}`,{
+        const response = await fetch(`http://localhost:4000/api/feedback/updateFeedback/${feedback._id}`,{
             method:'PATCH',
             body: JSON.stringify(feedbackObj),
             headers:{
                 'Content-Type' : "application/json"
             }
         });
+
+        const json = await response.json();
+        console.log("json",json)
 
         
 
@@ -156,7 +171,7 @@ const FeedbackDetails = ({feedback}) =>{
 
 
 
-             {!isEditing &&
+             {!isEditing && feedback.event && (
                 <div>
                     <h4 style={{display: "inline-block"}}>{eventName}</h4>
                     <button onClick={() => setEditing(true)}>Edit</button>
@@ -165,6 +180,7 @@ const FeedbackDetails = ({feedback}) =>{
                     <p>User is a christian : {`${isChristian}`}</p>
                     <p>User is a member of a Christian club on campus:  {`${isMember}`}</p>
                 </div>
+             )
             }
 
         </div>
@@ -175,3 +191,5 @@ const FeedbackDetails = ({feedback}) =>{
 }
 
 export default FeedbackDetails;
+
+

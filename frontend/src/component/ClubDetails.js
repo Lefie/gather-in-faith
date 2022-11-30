@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 const ClubDetails = ({evt}) =>{
+    console.log(evt);
     const [isEditing, setEditing] = useState(false);
     const [clubName,setClubName] = useState(evt.clubName);
     const [clubDescription,setClubDescription] = useState(evt.clubDescription);
@@ -27,17 +28,19 @@ const ClubDetails = ({evt}) =>{
        
 
         //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
+        //http://localhost:4000/api/
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/updateClub/${evt._id}`,{
+        const response = await fetch(`http://localhost:4000/api/club/updateClub/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(clubObj),
             headers:{
                 'Content-Type' : "application/json"
             }
         });
+      
 
-        // const json = await response.json();
-        // console.log(json);
+        const json = await response.json();
+        console.log(json);
 
         setEditing(false);
       

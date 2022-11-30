@@ -28,7 +28,7 @@ const CreateClub = () =>{
 
      
 
-        const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/createClub",{
+        const response = await fetch("http://localhost:4000/api/club/createClub",{
             method:'POST',
             body: JSON.stringify(object),
             headers:{

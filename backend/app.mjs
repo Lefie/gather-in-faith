@@ -24,7 +24,12 @@ app.use((req,res,next)=>{
     next();
 });
 
-app.use('/api', eventRouter,clubRouter,userRouter,feedbackRouter);
+app.use('/api/user',userRouter)
+app.use('/api/event', eventRouter)
+app.use('/api/club',clubRouter)
+app.use('/api/feedback',feedbackRouter)
+
+
 
 
 

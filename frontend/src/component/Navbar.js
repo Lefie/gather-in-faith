@@ -1,10 +1,22 @@
 
 import {Link } from 'react-router-dom';
+import { useLogout } from '../hooks/useLogout';
+import { useAuthContext } from '../hooks/useAuthContext';
+
 const Navbar = () =>{
+    const {logout} = useLogout();
+    const {user} = useAuthContext();
+
+
+    const handleClick = () =>{
+        logout();
+        
+    }
 
     return (
     <header>
         <div className = "nav-container">
+
         <Link to = "/">
         <h3 className = "logo">GatherInFaith</h3>
         </Link>
@@ -24,9 +36,20 @@ const Navbar = () =>{
         <Link to ="/createFeedback">
             <h4 className = "page"> Submit a feedback form !</h4>
         </Link>
+       
         <Link to="/viewFeedback">
             <h4 className="page"> View feedbacks!</h4>
         </Link>
+        {user && user.user.userType==="chaplain"&&(<div>
+            <div style={{ color: 'blue', lineHeight : 10, padding: 20 }} className="secretMeesage" >Here is your secret message</div>
+        </div>)}
+        {user && (
+             <div>
+                <span>welcome {user.user.fullname}!</span>
+             <button onClick={handleClick}>Log out</button>
+            </div>
+        )}
+       
         
         
            
@@ -37,3 +60,6 @@ const Navbar = () =>{
 }
 
 export default Navbar;
+
+//uncleb@gmail.com
+//123456

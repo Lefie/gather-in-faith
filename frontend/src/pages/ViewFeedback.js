@@ -8,7 +8,7 @@ const ViewFeedback = () =>{
 
     useEffect(()=>{
         const fetchFeedbacks = async() =>{
-            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/getFeedback");
+            const response = await fetch("http://localhost:4000/api/feedback/getFeedback");
             const json = await response.json();
             if(response.ok){
                 setFeedbacks(json);
@@ -17,24 +17,14 @@ const ViewFeedback = () =>{
         
         fetchFeedbacks()
 
-        // .then(() => {
-        //     const mapping = {};
-        //     feedbacks.map(feedback => {
-        //         if (!mapping[feedback.event._id]) {
-        //             mapping[feedback.event._id] = [];
-        //         }
-        //         mapping[feedback.event._id].push(feedback);
-        //     })
-        //     setFeedbacksMapping(mapping);
-        //     console.log(feedbacksMapping)
-        // });
+   
 
         
 
     },[])
 
     const deleteFeedback = async(fb) =>{
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/deleteFeedback/${fb._id}`,{
+        const response = await fetch(`http://localhost:4000/api/feedback/deleteFeedback/${fb._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json"
