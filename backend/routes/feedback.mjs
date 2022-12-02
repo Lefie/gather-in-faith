@@ -1,9 +1,12 @@
 import '../models/dbs.mjs';
 import mongoose from 'mongoose';
 import express, { application } from 'express';
+import requireAuth from '../middleware/requireAuth.mjs';
 
 const router = express.Router();
 const Feedback = mongoose.model('Feedback');
+
+router.use(requireAuth);
 
 router.get("/getFeedback",(req,res)=>{
     Feedback.find({}).populate('event').exec((err,feedback)=>{

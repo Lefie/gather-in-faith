@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import { useAuthContext } from '../hooks/useAuthContext';
 
 const CreateFeedback = () =>{
 
@@ -8,7 +9,7 @@ const CreateFeedback = () =>{
         {label:"no",value:false},
         {label:"yes",value:true},
     ];
-
+    const {user} = useAuthContext();
     const [event,setEvent] = useState("");
     const [eventID,setEventID] = useState('');
     const [rating,setRating] = useState(0);
@@ -23,21 +24,31 @@ const CreateFeedback = () =>{
        //fetch a list of events
        useEffect(()=>{
         const fetchEvents = async() =>{
-            const response = await fetch("http://localhost:4000/api/event");
+            const response = await fetch("http://localhost:4000/api/event",{
+                headers:{
+                    'Authorization':`Bearer ${user.token}`
+                }
+            });
             const json = await response.json();
             setAllEvents(json);
         }
-        fetchEvents();
+        if(user){
+            fetchEvents();
+        }
        
-    },[])
-
-   
-
+       
+    },[user])
 
    
 
     const handleSubmit = async(e) => {
         e.preventDefault();
+        if(!user){
+            console.log("must be logged in to submit a feedback");
+            return;
+        }
+
+
         const feedbackObj = {
             event:eventID,
             rating,
@@ -52,7 +63,8 @@ const CreateFeedback = () =>{
             method:'POST',
             body: JSON.stringify(feedbackObj),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
             }
 
         });
@@ -73,9 +85,7 @@ const CreateFeedback = () =>{
             console.log("new feedback added");
         }
 
-       
-
-
+    
     }
 
     // useEffect( () => {

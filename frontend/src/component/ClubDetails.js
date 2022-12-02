@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useAuthContext } from "../hooks/useAuthContext";
 
 const ClubDetails = ({evt}) =>{
     console.log(evt);
+    const { user } = useAuthContext();
     const [isEditing, setEditing] = useState(false);
     const [clubName,setClubName] = useState(evt.clubName);
     const [clubDescription,setClubDescription] = useState(evt.clubDescription);
@@ -16,6 +18,10 @@ const ClubDetails = ({evt}) =>{
 
     const updateEvent = async(e) => {
         e.preventDefault();
+        if(!user){
+            console.log("must be logged in");
+            return;
+        }
 
        
         const clubObj = {
@@ -34,7 +40,8 @@ const ClubDetails = ({evt}) =>{
             method:'PATCH',
             body: JSON.stringify(clubObj),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
             }
         });
       
@@ -96,7 +103,13 @@ const ClubDetails = ({evt}) =>{
              {!isEditing &&
             <div>
             <h4 style={{display: "inline-block"}}>{clubName}</h4>
-            <button onClick={() => setEditing(true)}>Edit</button>
+            <button  onClick={() => {
+                if(user){
+                    setEditing(true)
+                }else{
+                    console.log("must be logged in");
+                }
+                }}>Edit</button>
             <p>club description: {clubDescription}</p>
             <p>club denomination: {clubDenomination}</p>
             <p>club audience: {clubAudience}</p>

@@ -1,9 +1,12 @@
 import '../models/dbs.mjs';
 import mongoose from 'mongoose';
 import express, { application } from 'express';
+import requireAuth from '../middleware/requireAuth.mjs'
 
 const router = express.Router();
 const Club = mongoose.model('Club');
+
+
 
 router.get("/getClubs", (req, res) => {
 
@@ -14,6 +17,9 @@ router.get("/getClubs", (req, res) => {
         res.status(200).json(clubs);
     })
 })
+
+
+router.use(requireAuth)
 
 router.post("/createClub",(req,res)=>{
     const {
@@ -75,6 +81,9 @@ router.patch("/updateClub/:id",(req,res)=>{
     });
     
 });
+
+
+
 
 
 

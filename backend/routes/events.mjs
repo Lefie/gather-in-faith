@@ -1,15 +1,14 @@
 import '../models/dbs.mjs';
 import mongoose from 'mongoose';
 import express, { application } from 'express';
-//import requireAuth from "../middleware/requireAuth.mjs"
+import requireAuth from "../middleware/requireAuth.mjs"
 
 
 const router = express.Router();
 const Evt = mongoose.model('Event');
 
 
-
-
+router.use(requireAuth);
 router.post("/",(req,res)=>{
     const {
         eventName,
@@ -33,6 +32,7 @@ router.post("/",(req,res)=>{
         club,
     },(err,event)=>{
         if(err){
+            console.log("oops");
             res.status(400).json({error:err.message});
             return;
         }
@@ -66,25 +66,9 @@ router.patch('/:id',(req,res)=>{
 })
 
 
-router.get("/",(req,res)=>{
-
-    Evt.find().populate('club').exec((err,events)=>{
-        if (err){
-            res.status(400).json({error:err.message});
-        }
-
-        res.status(200).json(events);
-       events.map((event)=>{
-        if(event.club){
-            console.log(event.club.clubName);
-        }
-        });
-        
-    })
-});
 
 
-//router.use(requireAuth);
+
 router.delete('/:id',(req,res)=>{
     const {id} = req.params;
     if(!mongoose.Types.ObjectId.isValid(id)){
@@ -101,6 +85,25 @@ router.delete('/:id',(req,res)=>{
 
     });
 
+});
+
+
+
+router.get("/",(req,res)=>{
+
+    Evt.find().populate('club').exec((err,events)=>{
+        if (err){
+            res.status(400).json({error:err.message});
+        }
+
+        res.status(200).json(events);
+       events.map((event)=>{
+        if(event.club){
+            console.log(event.club.clubName);
+        }
+        });
+        
+    })
 });
 
 

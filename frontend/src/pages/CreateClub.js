@@ -1,22 +1,55 @@
 
 import { useState, useEffect } from 'react';
+import { useAuthContext } from '../hooks/useAuthContext';
+
+
 const CreateClub = () =>{
     const options = [
         {label:"undergraduate",value:0},
         {label:"graduate",value:1},
         {label:"undergrads and grads",value:2}
     ];
+    const { user } = useAuthContext();
 
+    console.log(user);
+    
     const [clubName, setClubName] = useState('');
     const [clubDescription,setClubDescription] = useState('');
     const [clubDenomination,setClubDenomination] = useState('');
     const [clubAudience,setClubAudience] =useState(options[0].label); 
+    const [userId,setUserId] = useState(user.user._id);
+    const [userClub,setUserClub] = useState(false);
     const [error,setError] = useState(null);
 
     
 
     const handleSubmit = async (e) =>{
         e.preventDefault();
+        
+        
+
+       
+
+        if(!user){
+            console.log("must be logged in")
+            setError("must be logged in");
+            return;
+        }
+
+        if(user.user.userType!=="chaplain"){
+            console.log("Sorry, you cannot register a club");
+            return;
+        }
+
+        if(userClub){
+            console.log("You already have a club. ");
+            return;
+        }
+
+        console.log(userId);
+
+      
+
         const object = {
             clubName,
             clubDescription,
@@ -32,16 +65,44 @@ const CreateClub = () =>{
             method:'POST',
             body: JSON.stringify(object),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
             }
         });
 
         const json = await response.json();
         if(!response.ok){
-            
+          
             setError(json.error);
         }
         if(response.ok){
+
+            const clubObj = {
+                club:json._id
+            }
+            console.log(clubObj)
+            
+        
+            const addToProfile = await fetch(`http://localhost:4000/api/user/updateUser/${userId}`,{
+    
+                method:'PATCH',
+                body: JSON.stringify(clubObj),
+                headers:{
+                    'Content-Type' : "application/json",
+                    'Authorization':`Bearer ${user.token}`
+                }
+    
+            })
+
+            const json2 = await addToProfile.json();
+            if(!addToProfile.ok){
+                console.log(json2.error);
+            }
+            if(addToProfile.ok){
+                setUserClub(true)
+                console.log("user profile updated");
+            }
+            
             setClubName('');
             setClubDescription('');
             setClubDenomination('');
@@ -49,9 +110,13 @@ const CreateClub = () =>{
             setError(null);
             console.log("New club added");
         }
+
+   
      
 
     }
+
+    
 
 
 

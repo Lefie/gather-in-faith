@@ -1,25 +1,42 @@
 import { useEffect, useState } from 'react';
 import ClubDetails from '../component/ClubDetails';
+import { useAuthContext } from '../hooks/useAuthContext';
 
 const ViewClub = () => {
-
+    const { user } = useAuthContext();
     const [clubs,setClubs] = useState([]);
+    const [error,setError] = useState(null)
+
     useEffect(()=>{
         const fetchClubs = async() =>{
-            const resp = await fetch("http://localhost:4000/api/club/getClubs");
+            const resp = await fetch("http://localhost:4000/api/club/getClubs",{
+                headers:{
+                    'Authorization':`Bearer ${user.token}`
+                }
+            });
             const json = await resp.json();
             if(resp.ok){
                 setClubs(json);
             }
         }
-        fetchClubs();
-    },[])
+        if(user){
+            fetchClubs();
+        }
+       
+    },[user])
 
     const deleteClub = async(event) => {
+        if(!user){
+          setError("must be logged in");
+          console.log('must be logged in')
+          return;
+        }
+
         const response = await fetch(`http://localhost:4000/api/club/deleteClub/${event._id}`,{
             method:'DELETE',
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
             }
         });
 

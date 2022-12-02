@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useHref } from "react-router-dom";
+import { useAuthContext } from "../hooks/useAuthContext";
 
 const FeedbackDetails = ({feedback}) =>{
     const options = [
@@ -8,6 +10,7 @@ const FeedbackDetails = ({feedback}) =>{
     ];
 
     console.log("view feedback event",feedback.event);
+    const { user } = useAuthContext();
 
     const [isEditing,setEditing] = useState(false);
     const [eventName,setEventName] = useState(
@@ -41,18 +44,29 @@ const FeedbackDetails = ({feedback}) =>{
 
     useEffect(() => {
         const fetchEvts = async() =>{
-            const response = await fetch('http://localhost:4000/api/event');
+            const response = await fetch('http://localhost:4000/api/event',{
+                headers:{
+                    'Authorization':`Bearer ${user.token}`
+                }
+
+            });
+
             const json = await response.json();
             setAllEvents(json);
            
-           
         }
-        fetchEvts();       
+        if(user){
+            fetchEvts();       
+        }
 
-    }, []);
+    }, [user]);
 
     const updateFeedback = async(e) =>{
         e.preventDefault();
+        if(!user){
+            console.log("must be logged in to update feedback");
+            return
+        }
         const feedbackObj = {
             event:eventID,
             rating,
@@ -68,7 +82,9 @@ const FeedbackDetails = ({feedback}) =>{
             method:'PATCH',
             body: JSON.stringify(feedbackObj),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
+                   
             }
         });
 

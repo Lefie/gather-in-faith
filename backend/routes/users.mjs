@@ -67,7 +67,7 @@ router.post('/login',(req,res)=>{
 //router.use(requireAuth);
 
 router.get("/getUsers",(req,res)=>{
-    User.find().populate("club").exec((err,users)=>{
+    User.find().populate("club").populate("favEvent").exec((err,users)=>{
         if (err){
             res.status(400).json({error:err.message});
         }
@@ -82,6 +82,31 @@ router.get("/getUsers",(req,res)=>{
     })
 })
 
+router.get("/getUser/:id",(req,res)=>{
+    const userId = req.params.id; // the user that we want to update 
+   if(!mongoose.Types.ObjectId.isValid(userId)){
+    return res.status(404).json({error:"user not found"});
+
+    }
+
+    User.findById({_id:userId}).populate('club').populate({
+        path: 'favEvent',
+        model:'Event',
+        populate:{
+            path: 'club',
+        model:"Club"}
+    
+    }).exec((err,user)=>{
+        if (err){
+            res.status(400).json({error:err.message});
+        }
+
+        res.status(200).json(user);
+    })
+
+
+})
+
 
 router.patch("/updateUser/:id",(req,res)=>{
    const userId = req.params.id; // the user that we want to update 
@@ -90,16 +115,33 @@ router.patch("/updateUser/:id",(req,res)=>{
     
     }
 
-    User.findByIdAndUpdate({_id:userId},{...req.body}).populate("club").exec(
-        (err,data)=>{
-            if(err){
-                res.status(400).json({error: err.message});
-                return;
-            }
+    let {password} = req.body;
+    if(password){
+        bcrypt.genSalt(10,(err,salt)=>{
+            bcrypt.hash(password,salt,(err,hash)=>{
+                if(err){
+                    res.status(401).json({error:"error generating hash"});
+                    return;
+                }
+                req.body.password = hash;
 
-            res.status(200).json(data);
-        }
-    )
+
+                User.findByIdAndUpdate({_id:userId},{...req.body}).populate("club").exec(
+                    (err,data)=>{
+                        if(err){
+                            res.status(400).json({error: err.message});
+                            return;
+                        }
+            
+                        res.status(200).json(data);
+                    }
+                )
+                
+            })
+        })
+      
+    }
+
 })
 
 
@@ -119,6 +161,23 @@ router.delete("/deleteUser/:id",(req,res)=>{
 
     });
 })
+
+router.post("/addFav",(req,res)=>{
+    const {fullname,favEvent} = req.body;
+    console.log(fullname,favEvent)
+    User.findOneAndUpdate({fullname},{favEvent}).exec((err,user)=>{
+        if(err){
+            res.status(400).json(err.message);
+            return;
+        }
+        
+        res.status(200).json(user)
+        
+    })
+ 
+})
+
+
 
 export default router;
 

@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import { useAuthContext } from '../hooks/useAuthContext';
 
 const CreateEvent = () =>{
-    const [eventName, setEventName] = useState();
+    const { user } = useAuthContext();
+    const [eventName, setEventName] = useState('');
     const [eventDescription,setEventDescription] = useState('');
     const [eventDate,setEventDate] = useState('');
     const [eventStart,setStart] = useState('');
@@ -15,24 +17,59 @@ const CreateEvent = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club/getClubs');
+            const response = await fetch('http://localhost:4000/api/club/getClubs',{
+                headers:{
+                    'Authorization':`Bearer ${user.token}`
+                }
+            });
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
            
         }
-        fetchClubs();
+        if(user){
+            fetchClubs();
+        }
         
-    }, []);
+        
+    }, [user]);
 
   
 
     const submitForm = async(e) =>{
         e.preventDefault();
+        console.log(user);
+        const userClub = user.user.club;
 
+      
+
+        if(!user){
+            console.log("must be logged in to create a new event")
+            return
+        }else if(user.user.userType=== "student"){
+            console.log("must be a chaplain / student leader to create a new event");
+            return
+        }
+
+        /*
+        const event_date = eventDate;
+        const event_start = eventStart;
+        const event_end = eventEnd
+
+        console.log(event_date);
+        console.log(event_start);
+        console.log(event_end);
+        console.log(eventDate.toString());
+        */
+        
         const startTime = `${eventDate.toString()}T${eventStart.toString()}Z`;
         const endTime = `${eventDate.toString()}T${eventEnd.toString()}Z`;
 
+        console.log(startTime) //2022-12-13T15:15Z
+        console.log(endTime)
+
+      
+       
         const event = {
             eventName: eventName,
             eventDescription:eventDescription,
@@ -42,13 +79,24 @@ const CreateEvent = () =>{
             contactEmail: contactEmail,
             club: clubId 
         };
+        if(userClub!==event.club){
+            console.log("Choose your own club please");
+            return;
+        }
 
+        console.log(event)
+
+
+        /*
         console.log(event.eventName);
-        console.log(event.startTime);
+        console.log("event start time",event.startTime);
         console.log(event.endTime);
         console.log(event.contactName);
         console.log(event.contactEmail);
         console.log(event.club);
+        */
+       
+        
 
         //https://gatherinfaith-backend.herokuapp.com/api/users/
         //https://gatherinfaith-backend.herokuapp.com/api
@@ -56,7 +104,9 @@ const CreateEvent = () =>{
             method:'POST',
             body: JSON.stringify(event),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
+                
             }
         });
 

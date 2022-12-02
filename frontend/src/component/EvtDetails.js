@@ -1,16 +1,29 @@
 import { useEffect, useState } from "react";
+import { useAuthContext } from "../hooks/useAuthContext";
 
 const EvtDetails = ({evt}) =>{
-    console.log("view",evt.club);
+    //console.log("view",evt); //2022-12-13T15:15:00.000Z
+    //2022-12-13T15:15Z
+    // const test = '2022-12-13T15:15Z'
+    // console.log("Test",test)
+    // const res =  (new Date(test)).toISOString().substring(0, 10) + " " + 
+    // (new Date(test)).toISOString().substring(11, 19)
+    // console.log(res) 
+    //2022-12-13 15:15:00
+
    
     
-
+    const { user } = useAuthContext();
     const [isEditing,setEditing] = useState(false);
     const [eventName, setEventName] = useState(evt.eventName);
     const [eventDescription,setEventDescription] = useState(evt.eventDescription);
     const [eventDate,setEventDate] = useState((new Date(evt.startTime)).toISOString().substring(0, 10));
-    const [eventStart,setStart] = useState((new Date(evt.startTime)).toISOString().substring(11, 19));
-    const [eventEnd,setEnd] = useState((new Date(evt.endTime)).toISOString().substring(11, 19));
+    const [eventStart,setStart] = useState(
+        (new Date(evt.startTime)).toISOString().substring(11, 19)
+    );
+    const [eventEnd,setEnd] = useState(
+        (new Date(evt.endTime)).toISOString().substring(11, 19)
+        );
     const [contactName,setConName] = useState(evt.contactName);
     const [contactEmail,setConEmail] = useState(evt.contactEmail);
     const [clubName,setClubName] = useState(()=>{
@@ -28,27 +41,58 @@ const EvtDetails = ({evt}) =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club/getClubs');
+            const response = await fetch('http://localhost:4000/api/club/getClubs',{
+                headers:{
+                    'Authorization':`Bearer ${user.token}`
+                }
+            });
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
             // setClubs(body.map(item => item.clubName));
             // console.log(body.map(item => item.clubName))
         }
-        fetchClubs();
+        if(user){
+            fetchClubs();
+        }
         
-    }, []);
+    }, [user]);
 
 
     
 
- 
-
     const updateEvent = async(e) => {
         e.preventDefault();
+        console.log(eventDate);
+        console.log(eventStart);
+        console.log(eventEnd);
 
+        
+        if(!user){
+            console.log("must be logged in first");
+            return;
+        }
+
+        const userClub = user.user.club;
+
+        
+
+       
         const startTime = `${eventDate.toString()}T${eventStart.toString()}Z`;
         const endTime = `${eventDate.toString()}T${eventEnd.toString()}Z`;
+
+        console.log(startTime)
+        console.log(endTime)
+      
+       console.log(eventName);
+       console.log(eventDate)
+       console.log(eventStart)
+       console.log(eventEnd)
+      
+       console.log(contactName);
+       console.log(contactEmail);
+       console.log(clubId);
+
         const event = {
             eventName: eventName,
             eventDescription:eventDescription,
@@ -59,12 +103,8 @@ const EvtDetails = ({evt}) =>{
             club: clubId
         };
 
-        console.log(eventName);
-        console.log(startTime);
-        console.log(endTime);
-        console.log(contactName);
-        console.log(contactEmail);
-        console.log(clubId);
+      
+
 
         //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
 
@@ -72,7 +112,8 @@ const EvtDetails = ({evt}) =>{
             method:'PATCH',
             body: JSON.stringify(event),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
+                'Authorization':`Bearer ${user.token}`
             }
         });
 
@@ -105,14 +146,17 @@ const EvtDetails = ({evt}) =>{
             <input
             type="date" 
             value={eventDate}
-            onChange = {(e)=>setEventDate(e.target.value)}
+            onChange = {(e)=>{
+                setEventDate(e.target.value) 
+                console.log(e.target.value)}}
             />
         <br/>
         <label>Event start time</label>
             <input
             type="time"
             value={eventStart}
-            onChange = {(e)=>setStart(e.target.value)} />
+            onChange = {(e)=>{setStart(e.target.value)
+            console.log(e.target.value)}} />
         <br/>
         <label>Event end time</label>
             <input
@@ -171,10 +215,14 @@ const EvtDetails = ({evt}) =>{
             {!isEditing && evt.club && (
                 <div>
                     <h4 style={{display: "inline-block"}}>{eventName}</h4>
-                    <button onClick={() => setEditing(true)}>Edit</button>
+                    <button onClick={() => {
+                            if(user.user.club ===clubId){
+                                 setEditing(true)
+                            }
+                        }}>Edit</button>
                     <p>event Description: {eventDescription}</p>
-                    <p>start time: {eventStart}</p>
-                    <p>end time: {eventEnd}</p>
+                    <p>start time: {eventDate} {eventStart}</p>
+                    <p>end time: {eventDate} {eventEnd}</p>
                     <p>Contact Name: {contactName}</p>
                     <p>Contact Email : {contactEmail}</p>
                     <p>Club Name : {clubName}</p>
