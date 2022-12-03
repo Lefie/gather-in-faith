@@ -19,12 +19,11 @@ const createToken = (_id) =>{
 router.post("/signup",(req,res)=>{
     const {userType,fullname,email,password,club} = req.body;
     console.log(userType)
+
     if(!userType||!fullname || !email || !password){
         res.status(400).json({error:"all fields must be filled"});
         return;
     }
-
-
 
     if(!validator.isEmail(email)){
         res.status(400).json({error:"Email is not valid"})
@@ -93,10 +92,10 @@ router.post('/login',(req,res)=>{
            }
 
            bcrypt.compare(password,user.password,(err,result)=>{
-            if(err || !result){
-                res.status(400).json({error:"Incorrect password"});
-                return
-            }
+                if(err || !result){
+                    res.status(400).json({error:"Incorrect password"});
+                    return
+                }
 
                 const token = createToken(user._id);
            
@@ -117,9 +116,7 @@ router.post('/login',(req,res)=>{
 
 })
 
-router.patch("changePw",(req,res)=>{
-    
-})
+
 
 
 router.use(requireAuth);
@@ -167,15 +164,19 @@ router.get("/getUser/:id",(req,res)=>{
 
 
 router.patch("/updateUser/:id",(req,res)=>{
-   const userId = req.params.id; // the user that we want to update 
-   if(!mongoose.Types.ObjectId.isValid(userId)){
-    return res.status(404).json({error:"user not found"});
+    const userId = req.params.id; // the user that we want to update 
+    if(!mongoose.Types.ObjectId.isValid(userId)){
+        return res.status(404).json({error:"user not found"});
     
     }
 
     let {password} = req.body;
     if(password){
         bcrypt.genSalt(10,(err,salt)=>{
+            if(err){
+                res.status(401).json({error:"error"});
+                return;
+            }
             bcrypt.hash(password,salt,(err,hash)=>{
                 if(err){
                     res.status(401).json({error:"error generating hash"});
@@ -190,7 +191,6 @@ router.patch("/updateUser/:id",(req,res)=>{
                             res.status(400).json({error: err.message});
                             return;
                         }
-            
                         res.status(200).json(data);
                     }
                 )
@@ -199,6 +199,16 @@ router.patch("/updateUser/:id",(req,res)=>{
         })
       
     }
+    User.findByIdAndUpdate({_id:userId},{...req.body}, {new: true}).exec(
+        (err,data)=>{
+            if(err){
+                res.status(400).json({error: err.message});
+                return;
+            }
+            res.status(200).json(data);
+        }
+    )
+    
 
 })
 

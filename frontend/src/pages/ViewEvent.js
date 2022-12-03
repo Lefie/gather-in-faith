@@ -13,9 +13,9 @@ const ViewEvent = () =>{
         //https://gatherinfaith-backend.herokuapp.com/api/
         // https://gatherinfaith-backend.herokuapp.com/api
         const fetchEvts = async() =>{
-            const resp = await fetch("http://localhost:4000/api/event",{
+            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
                 headers:{
-                    'Authorization':`Bearer ${user.token}`
+                    'Authorization':`Bearer ${user.token}`,
                 }
             });
             const json = await resp.json();
@@ -37,11 +37,11 @@ const ViewEvent = () =>{
             console.log("must be logged in to delete");
             return
         }
-        const response = await fetch(`http://localhost:4000/api/event/${event._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/event/${event._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
             }
         });
 
@@ -104,12 +104,12 @@ const ViewEvent = () =>{
 
        
       
-        const response = await fetch(`http://localhost:4000/api/user/addFav`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/addFav`,{
         method:'POST',
         body: JSON.stringify(obj),
         headers:{
             'Content-Type' : "application/json",
-            'Authorization':`Bearer ${user.token}`
+            'Authorization':`Bearer ${user.token}`,
         }
         });
         const json = await response.json();

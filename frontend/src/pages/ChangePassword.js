@@ -33,12 +33,12 @@ const ChangePassword = () =>{
     }
 
     console.log(updateInfo)
-    const response = await fetch(`http://localhost:4000/api/user/updateUser/${user.user._id}`,{
+    const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/updateUser/${user.user._id}`,{
             method:'PATCH',
             body: JSON.stringify(updateInfo),
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
                    
             }
     });

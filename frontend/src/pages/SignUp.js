@@ -25,7 +25,7 @@ const SignUp = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club/getClubs');
+            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/club/getClubs');
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
@@ -62,11 +62,11 @@ const SignUp = () =>{
         }
         console.log(newUser.password.length)
 
-        const response = await fetch('http://localhost:4000/api/user/signup',{
+        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/user/signup',{
             method:'POST',
             body: JSON.stringify(newUser),
             headers:{
-                'Content-Type' : "application/json"
+                'Content-Type' : "application/json",
             }
         });
 

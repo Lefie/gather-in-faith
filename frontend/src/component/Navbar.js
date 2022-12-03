@@ -64,7 +64,7 @@ const Navbar = () =>{
             <div>
             <li><a> 
              <Link to ="/registerClub">
-             <h4 > register your club</h4>
+             <h4 > register a club</h4>
             </Link>
             </a></li>
             </div>

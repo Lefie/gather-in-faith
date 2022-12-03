@@ -19,7 +19,7 @@ const UserDashboard = () =>{
 
     useEffect(()=>{
         const fetchUser = async() =>{
-            const response = await fetch(`http://localhost:4000/api/user/getUser/${userId}`,{
+            const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/getUser/${userId}`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`
                 }
@@ -38,7 +38,7 @@ const UserDashboard = () =>{
 
     useEffect(()=>{
         const fetchEvents = async() =>{
-            const response = await fetch("http://localhost:4000/api/event",{
+            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
                 headers:{
                     'Authorization':`Bearer ${user.token}`
                 }
@@ -58,7 +58,7 @@ const UserDashboard = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club/getClubs',{
+            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/club/getClubs',{
                 headers:{
                     'Authorization':`Bearer ${user.token}`
                 }
@@ -99,11 +99,11 @@ const UserDashboard = () =>{
       return;
     }
 
-    const response = await fetch(`http://localhost:4000/api/club/deleteClub/${event._id}`,{
+    const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/club/deleteClub/${event._id}`,{
         method:'DELETE',
         headers:{
             'Content-Type' : "application/json",
-            'Authorization':`Bearer ${user.token}`
+            'Authorization':`Bearer ${user.token}`,
         }
     });
 
@@ -116,11 +116,11 @@ const UserDashboard = () =>{
                 console.log("must be logged in to delete");
                 return
             }
-            const response = await fetch(`http://localhost:4000/api/event/${event._id}`,{
+            const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/event/${event._id}`,{
                 method:'DELETE',
                 headers:{
                     'Content-Type' : "application/json",
-                    'Authorization':`Bearer ${user.token}`
+                    'Authorization':`Bearer ${user.token}`,
                 }
             });
 

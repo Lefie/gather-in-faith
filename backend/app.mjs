@@ -13,22 +13,24 @@ dotenv.config(); // process.env -> now it has keys and values defined in .env fi
 const app = express();
 
 //some middleware
+app.use(cors(
+    {
+        origin: ["https://gatherinfaith-frontend.herokuapp.com"],
+    }
+));
+
 app.use(express.json());
-app.use(cors())
 
-const eventModel = mongoose.model('Event');
+// app.use((req,res,next)=>{
+//     console.log(req.method, req.path)
+//     next();
+// });
 
-
-app.use((req,res,next)=>{
-    console.log(req.method, req.path)
-    next();
-});
 
 app.use('/api/user',userRouter)
 app.use('/api/event', eventRouter)
 app.use('/api/club',clubRouter)
 app.use('/api/feedback',feedbackRouter)
-
 
 
 

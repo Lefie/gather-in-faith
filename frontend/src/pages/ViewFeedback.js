@@ -16,11 +16,11 @@ const ViewFeedback = () =>{
         //https://gatherinfaith-backend.herokuapp.com/api/
         // https://gatherinfaith-backend.herokuapp.com/api
         const fetchEvts = async() =>{
-            const resp = await fetch("http://localhost:4000/api/event",{
+            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
                 headers:{
-                    'Authorization':`Bearer ${user.token}`
-                }
-            });
+                    'Authorization':`Bearer ${user.token}`,
+                    }            
+                });
             const json = await resp.json();
             if(resp.ok){
                 setEvents(json);
@@ -37,9 +37,9 @@ const ViewFeedback = () =>{
     useEffect(()=>{
 
         const fetchFeedbacks = async() =>{
-            const response = await fetch("http://localhost:4000/api/feedback/getFeedback",{
+            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/feedback/getFeedback",{
                 headers:{
-                    'Authorization':`Bearer ${user.token}`
+                    'Authorization':`Bearer ${user.token}`,
                 }
             });
             const json = await response.json();
@@ -60,11 +60,11 @@ const ViewFeedback = () =>{
             return
         }
 
-        const response = await fetch(`http://localhost:4000/api/feedback/deleteFeedback/${fb._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/feedback/deleteFeedback/${fb._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
             }
         });
 

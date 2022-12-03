@@ -53,9 +53,9 @@ const UserDetails = ({u}) =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('http://localhost:4000/api/club/getClubs',{
+            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/club/getClubs',{
                 headers:{
-                    'Authorization':`Bearer ${user.token}`
+                    'Authorization':`Bearer ${user.token}`,
                 }
             });
             const json = await response.json();
@@ -86,12 +86,12 @@ const UserDetails = ({u}) =>{
         console.log(updateInfo)
         console.log(userId)
 
-        const response = await fetch(`http://localhost:4000/api/user/updateUser/${userId}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/updateUser/${userId}`,{
             method:'PATCH',
             body: JSON.stringify(updateInfo),
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
                    
             }
         });

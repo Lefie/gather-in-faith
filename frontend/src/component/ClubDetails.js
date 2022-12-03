@@ -37,14 +37,16 @@ const ClubDetails = ({evt}) =>{
        
 
         //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
-        //http://localhost:4000/api/
+       
+        //http://localhost:4000/api/club/updateClub/${evt._id}
 
-        const response = await fetch(`http://localhost:4000/api/club/updateClub/${evt._id}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/club/updateClub/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(clubObj),
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
+
             }
         });
       

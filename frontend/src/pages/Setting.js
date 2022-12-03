@@ -19,9 +19,9 @@ const Setting = () =>{
 
     useEffect(()=>{
         const fetchCurUser = async() =>{
-            const response = await fetch(`http://localhost:4000/api/user/getUser/${userId}`,{
+            const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/getUser/${userId}`,{
                 headers:{
-                    'Authorization':`Bearer ${user.token}`
+                    'Authorization':`Bearer ${user.token}`,
                 }
             });
             const json = await response.json();
@@ -44,11 +44,11 @@ const Setting = () =>{
           return;
         }
 
-        const response = await fetch(`http://localhost:4000/api/user/deleteUser/${userId}`,{
+        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/deleteUser/${userId}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
             }
         });
 

@@ -24,9 +24,9 @@ const CreateFeedback = () =>{
        //fetch a list of events
        useEffect(()=>{
         const fetchEvents = async() =>{
-            const response = await fetch("http://localhost:4000/api/event",{
+            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
                 headers:{
-                    'Authorization':`Bearer ${user.token}`
+                    'Authorization':`Bearer ${user.token}`,
                 }
             });
             const json = await response.json();
@@ -59,12 +59,12 @@ const CreateFeedback = () =>{
 
         console.log(feedbackObj);
 
-        const response = await fetch('http://localhost:4000/api/feedback/createFeedback',{
+        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/feedback/createFeedback',{
             method:'POST',
             body: JSON.stringify(feedbackObj),
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
             }
 
         });

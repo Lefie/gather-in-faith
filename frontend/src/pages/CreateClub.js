@@ -48,12 +48,6 @@ const CreateClub = () =>{
             return;
         }
 
-        if(userClub){
-            console.log("You already have a club. ");
-            setError("You already have a club. ");
-            return;
-        }
-
         console.log(userId);
 
       
@@ -69,12 +63,12 @@ const CreateClub = () =>{
 
      
 
-        const response = await fetch("http://localhost:4000/api/club/createClub",{
+        const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/club/createClub",{
             method:'POST',
             body: JSON.stringify(object),
             headers:{
                 'Content-Type' : "application/json",
-                'Authorization':`Bearer ${user.token}`
+                'Authorization':`Bearer ${user.token}`,
             }
         });
 
@@ -84,33 +78,6 @@ const CreateClub = () =>{
             setError(json.error);
         }
         if(response.ok){
-
-            const clubObj = {
-                club:json._id
-            }
-            console.log(clubObj)
-            
-        
-            const addToProfile = await fetch(`http://localhost:4000/api/user/updateUser/${userId}`,{
-    
-                method:'PATCH',
-                body: JSON.stringify(clubObj),
-                headers:{
-                    'Content-Type' : "application/json",
-                    'Authorization':`Bearer ${user.token}`
-                }
-    
-            })
-
-            const json2 = await addToProfile.json();
-            if(!addToProfile.ok){
-                console.log(json2.error);
-            }
-            if(addToProfile.ok){
-                setUserClub(true)
-                console.log("user profile updated");
-            }
-            
             setClubName('');
             setClubDescription('');
             setClubDenomination('');
@@ -118,10 +85,6 @@ const CreateClub = () =>{
             setError(null);
             console.log("New club added");
         }
-
-   
-     
-
     }
 
     
