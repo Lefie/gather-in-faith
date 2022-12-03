@@ -72,9 +72,12 @@ const ViewFeedback = () =>{
 
     }
 
-    return (<div>
+    return (<div className='prose p-10'>
+        
         <h1>View Feedbacks</h1>
+    
         <select id="eventList" 
+         className= "select select-bordered bg-white select-sm w-full max-w-xs"
             value={eventName}
             onChange = {
                 (e)=>{
@@ -99,10 +102,12 @@ const ViewFeedback = () =>{
                 
                 if(fb.event && (fb.event._id === eventId)){
 
-                   return (<div key={fb._id}>
-                
-                    <button onClick={() => deleteFeedback(fb)}>X</button>
+                   return (<div key={fb._id} id={fb._id}>
+                    
                     <FeedbackDetails feedback={fb} />
+                    {user && user.user.userType === "chaplain" && (
+                        <button className="btn btn-xs"onClick={() => deleteFeedback(fb)}>delete feedback</button>
+                    )}
                            
                     </div>)
                 }

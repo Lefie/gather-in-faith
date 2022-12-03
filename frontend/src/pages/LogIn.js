@@ -49,20 +49,24 @@ const Login = () =>{
 
 
 
-    return (<div>
+    return (<div className='prose p-10'>
         <h1>Log in here!</h1>
         <form className="login">
-        <label>Email</label>
-            <input type="email" 
+        <label>Email: </label>
+            <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
+            type="email" 
             value={email}
             onChange={(e)=>{setEmail(e.target.value)}} /> 
             <br/>
 
-            <label>Password</label>
-            <input type="password" value={password} onChange={(e)=>{setPassword(e.target.value)}} />
+            <label>Password: </label>
+            <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
+            type="password" value={password} onChange={(e)=>{setPassword(e.target.value)}} />
             <br/>
 
-        <button disabled={isLoading} onClick={handleSubmit}>Log in</button>
+        <button className="btn btn-outline" disabled={isLoading} onClick={handleSubmit}>Log in</button>
         {error && <div>{error}</div>}
         </form>
 

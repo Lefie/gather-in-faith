@@ -63,9 +63,9 @@ const EvtDetails = ({evt}) =>{
 
     const updateEvent = async(e) => {
         e.preventDefault();
-        console.log(eventDate);
-        console.log(eventStart);
-        console.log(eventEnd);
+        // console.log(eventDate);
+        // console.log(eventStart);
+        // console.log(eventEnd);
 
         
         if(!user){
@@ -81,17 +81,17 @@ const EvtDetails = ({evt}) =>{
         const startTime = `${eventDate.toString()}T${eventStart.toString()}Z`;
         const endTime = `${eventDate.toString()}T${eventEnd.toString()}Z`;
 
-        console.log(startTime)
-        console.log(endTime)
+    //     console.log(startTime)
+    //     console.log(endTime)
       
-       console.log(eventName);
-       console.log(eventDate)
-       console.log(eventStart)
-       console.log(eventEnd)
+    //    console.log(eventName);
+    //    console.log(eventDate)
+    //    console.log(eventStart)
+    //    console.log(eventEnd)
       
-       console.log(contactName);
-       console.log(contactEmail);
-       console.log(clubId);
+    //    console.log(contactName);
+    //    console.log(contactEmail);
+    //    console.log(clubId);
 
         const event = {
             eventName: eventName,
@@ -128,22 +128,26 @@ const EvtDetails = ({evt}) =>{
         <div className = "event-details">
             {isEditing && 
                 <div>
-                <label>Event Name</label>
+                <label><b>Event Name</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
+            placeholder="event name"
             type="text"
             value={eventName}
             onChange = {(e)=>setEventName(e.target.value)}
             />
             <br/>
-            <label>Event Description</label>
+            <label><b>Event Description</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={eventDescription}
             onChange = {(e)=>setEventDescription(e.target.value)}
             />
             <br/>
-           <label>Event date</label>
+           <label><b>Event date</b></label>
             <input
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="date" 
             value={eventDate}
             onChange = {(e)=>{
@@ -151,41 +155,46 @@ const EvtDetails = ({evt}) =>{
                 console.log(e.target.value)}}
             />
         <br/>
-        <label>Event start time</label>
+        <label><b>Event start time</b></label>
             <input
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="time"
             value={eventStart}
             onChange = {(e)=>{setStart(e.target.value)
             console.log(e.target.value)}} />
         <br/>
-        <label>Event end time</label>
+        <label><b>Event end time</b></label>
             <input
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="time"
             value={eventEnd}
             onChange = {(e)=>setEnd(e.target.value)}
              />
         <br/>
-          <label>Contact Name</label>
+          <label><b>Contact Name</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={contactName}
             onChange = {(e)=>setConName(e.target.value)}
             />
             <br/>
-              <label>Contact Email</label>
+              <label><b>Contact Email</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={contactEmail}
             onChange = {(e)=>setConEmail(e.target.value)}
             />
             <br/>
-              <label>Club Name</label>
+              <label><b>Club Name</b></label>
             {/* <input 
             type="text"
             value={clubName}
             onChange = {(e)=>setClubName(e.target.value)}
             /> */}
             <select id="clubList" 
+            className= "select select-bordered bg-white select-sm w-full max-w-xs"
             value={clubName}
             onChange = {
                 (e)=>{
@@ -206,26 +215,35 @@ const EvtDetails = ({evt}) =>{
             </select>
 
             <br/>
-            <button onClick={updateEvent}> update </button>
+            <button className="btn btn-xs" onClick={updateEvent}> update </button>
             <br/><br/>
             </div>
             }   
 
             {/* viewing events from the database (not editing) */}
             {!isEditing && evt.club && (
-                <div>
-                    <h4 style={{display: "inline-block"}}>{eventName}</h4>
-                    <button onClick={() => {
+                <div className="card w-96 bg-base-300  text-primary-content">
+                     <div className="card-body"> 
+                     <div className="card-title items-center text-center">{eventName}</div>
+                     <p><b>event Description: </b> {eventDescription}</p>
+                    <p><b>start time: </b> {eventDate} {eventStart}</p>
+                    <p><b>end time: </b>{eventDate} {eventEnd}</p>
+                    <p><b>Contact Name: </b>{contactName}</p>
+                    <p><b>Contact Email :</b> {contactEmail}</p>
+                    <p><b> Club Name :</b> {clubName}</p>
+                    <div className="card-actions justify-center">
+                    { user && user.user.userType !== "student" && (user.user.club ===clubId) && (
+                        <button className="btn btn-sm "  onClick={() => {
                             if(user.user.club ===clubId){
                                  setEditing(true)
                             }
                         }}>Edit</button>
-                    <p>event Description: {eventDescription}</p>
-                    <p>start time: {eventDate} {eventStart}</p>
-                    <p>end time: {eventDate} {eventEnd}</p>
-                    <p>Contact Name: {contactName}</p>
-                    <p>Contact Email : {contactEmail}</p>
-                    <p>Club Name : {clubName}</p>
+                    )
+                    }
+                    </div>
+                     </div>
+                   
+                
                    
                 </div>
             )

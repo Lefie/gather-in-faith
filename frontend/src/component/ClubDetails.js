@@ -4,11 +4,13 @@ import { useAuthContext } from "../hooks/useAuthContext";
 const ClubDetails = ({evt}) =>{
     console.log(evt);
     const { user } = useAuthContext();
+    console.log("club details user",user)
     const [isEditing, setEditing] = useState(false);
     const [clubName,setClubName] = useState(evt.clubName);
     const [clubDescription,setClubDescription] = useState(evt.clubDescription);
     const [clubDenomination,setClubDenomination] = useState(evt.clubDenomination);
     const [clubAudience,setClubAudience] = useState(evt.clubAudience);
+    const [clubId,setClubId] = useState(evt._id)
 
     const options = [
         {label:"undergraduate",value:0},
@@ -22,6 +24,7 @@ const ClubDetails = ({evt}) =>{
             console.log("must be logged in");
             return;
         }
+
 
        
         const clubObj = {
@@ -47,7 +50,7 @@ const ClubDetails = ({evt}) =>{
       
 
         const json = await response.json();
-        console.log(json);
+        console.log("JSON",json);
 
         setEditing(false);
       
@@ -55,32 +58,37 @@ const ClubDetails = ({evt}) =>{
 
 
     return (
-        <div className = "club-details">
+        <div className = "prose p-10">
             {isEditing &&
             <div>
-                <label>Club Name</label>
+                <label><b>Club Name: </b></label>
                 <input 
+                className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={clubName}
             onChange = {(e)=>setClubName(e.target.value)}
             />
             <br/>
-            <label>Club Description</label>
+            <label><b>Club Description: </b></label>
                 <input 
+                className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={clubDescription}
             onChange = {(e)=>setClubDescription(e.target.value)}
             />
             <br/>
-            <label>Club Denomination</label>
+            <label><b>Club Denomination: </b></label>
                 <input 
+                className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={clubDenomination}
             onChange = {(e)=>setClubDenomination(e.target.value)}
             />
             <br/>
-            <label>Club Audience</label>
-            <select value = {clubAudience} onChange={(e)=>{
+            <label><b>Club Audience: </b></label>
+            <select 
+            className= "select select-bordered bg-white select-sm w-full max-w-xs"
+            value = {clubAudience} onChange={(e)=>{
                 setClubAudience(e.target.value);
                 console.log(options);
              }} >
@@ -93,7 +101,7 @@ const ClubDetails = ({evt}) =>{
             <br/>
 
             <br/>
-            <button onClick={updateEvent} > update </button>
+            <button className="btn btn-xs" onClick={updateEvent} > update </button>
             
             </div>
 
@@ -101,18 +109,25 @@ const ClubDetails = ({evt}) =>{
 
 
              {!isEditing &&
-            <div>
-            <h4 style={{display: "inline-block"}}>{clubName}</h4>
-            <button  onClick={() => {
-                if(user){
-                    setEditing(true)
-                }else{
-                    console.log("must be logged in");
-                }
-                }}>Edit</button>
-            <p>club description: {clubDescription}</p>
-            <p>club denomination: {clubDenomination}</p>
-            <p>club audience: {clubAudience}</p>
+            <div className="card w-96 bg-base-300  text-primary-content p-5">
+            <div className="card-body"> 
+                 <h4 className="card-title">{clubName}</h4>
+                 <p><b>club description:</b> {clubDescription}</p>
+                <p><b>club denomination:</b> {clubDenomination}</p>
+                <p><b>club audience:</b> {clubAudience}</p>
+                <div>
+             {user && user.user.userType!=="student" && (user.user.club === clubId)&& (
+                <button className="btn btn-sm "  onClick={() => {
+                    if(user){
+                        setEditing(true)
+                    }else{
+                        console.log("must be logged in");
+                    }
+                    }}>Edit</button>
+                 )}
+            </div>
+            </div>
+        
             </div>
             }
     </div>

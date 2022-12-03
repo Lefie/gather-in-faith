@@ -44,11 +44,13 @@ const CreateEvent = () =>{
       
 
         if(!user){
+            setError("must be logged in to create a new event")
             console.log("must be logged in to create a new event")
-            return
+            return;
         }else if(user.user.userType=== "student"){
+            setError("must be a chaplain/student leader to create a new event")
             console.log("must be a chaplain / student leader to create a new event");
-            return
+            return;
         }
 
         /*
@@ -80,6 +82,7 @@ const CreateEvent = () =>{
             club: clubId 
         };
         if(userClub!==event.club){
+            setError("Choose your own club please")
             console.log("Choose your own club please");
             return;
         }
@@ -135,20 +138,24 @@ const CreateEvent = () =>{
 
 
 
-    return (<div>
+    return (<div className='prose p-10'>
         
         <h1>Event form </h1>
-        <p>Fill out the details of this form </p>
-        <form className = "eventForm" onSubmit = {submitForm}>
-            <label>Event Name</label>
+        <h3>Fill out the details of this form </h3>
+       
+       
+        <form className = "p-10" onSubmit = {submitForm}>
+            <label><b>Event Name</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={eventName}
             onChange = {(e)=>setEventName(e.target.value)}
             />
           <br/>
-        <label>Event Description</label>
+        <label><b>Event Description</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={eventDescription}
             onChange = {(e)=>setEventDescription(e.target.value)}
@@ -156,8 +163,9 @@ const CreateEvent = () =>{
 
         <br/>
 
-           <label>Event date</label>
+           <label><b>Event date</b></label>
             <input
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="date" 
             value={eventDate}
             onChange = {(e)=>setEventDate(e.target.value)}
@@ -165,16 +173,18 @@ const CreateEvent = () =>{
 
         <br/>
     
-        <label>Event start time</label>
+        <label><b>Event start time</b></label>
             <input
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="time"
             value={eventStart}
             onChange = {(e)=>setStart(e.target.value)} />
 
         <br/>
         
-        <label>Event end time</label>
+        <label><b>Event end time</b></label>
             <input
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="time"
             value={eventEnd}
             onChange = {(e)=>setEnd(e.target.value)}
@@ -182,23 +192,26 @@ const CreateEvent = () =>{
              <br/>
 
 
-          <label>Contact Name</label>
+          <label><b>Contact Name</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={contactName}
             onChange = {(e)=>setConName(e.target.value)}
             />
             <br/>
-              <label>Contact Email</label>
+              <label><b>Contact Email</b></label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={contactEmail}
             onChange = {(e)=>setConEmail(e.target.value)}
             />
             <br/>
-              <label>Club Name</label>
+              <label><b>Club Name</b></label>
             <select id="clubList" 
             value={clubName}
+            className= "select select-bordered bg-white select-sm w-full max-w-xs"
             onChange = {
                 (e)=>{
                     console.log(e.target.options);
@@ -218,10 +231,11 @@ const CreateEvent = () =>{
             </select>
             <br/>
 
-        <button> create </button>
+         <button className='btn btn-xs'> create </button>
            
-            
+         {error && <div>{error}</div>}
         </form>
+       
 
     </div>);
 

@@ -33,7 +33,7 @@ router.post("/createClub",(req,res)=>{
         clubDenomination,
         clubAudience},(err,club)=>{
             if(err){
-                console.log("something is wrong");
+                console.log("something is wrong.. have you filled all fields ?");
                 res.status(400).json({error:err.message});
                 return;
             }

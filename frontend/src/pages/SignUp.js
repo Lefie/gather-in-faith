@@ -60,6 +60,7 @@ const SignUp = () =>{
             password,
             club:clubId
         }
+        console.log(newUser.password.length)
 
         const response = await fetch('http://localhost:4000/api/user/signup',{
             method:'POST',
@@ -94,11 +95,12 @@ const SignUp = () =>{
     }
 
 
-    return (<div>
+    return (<div className='prose p-10'>
         <h1>Sign up here!</h1>
         <form className="signup">
             <label>You are a ...?</label>
             <select
+             className= "select select-bordered bg-white select-sm w-full max-w-xs"
             value={userType}
             onChange={(e)=>{
                 const option = e.target.options[e.target.selectedIndex];
@@ -112,7 +114,9 @@ const SignUp = () =>{
             <br/>
 
             <label> Full Name </label>
-            <input type="text"
+            <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
+            type="text"
             value={fullname}
             onChange={(e)=>{setFullname(e.target.value)}}
             
@@ -120,17 +124,23 @@ const SignUp = () =>{
             <br/>
 
             <label>Email</label>
-            <input type="email" 
+            <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
+            type="email" 
             value={email}
             onChange={(e)=>{setEmail(e.target.value)}} /> 
             <br/>
 
             <label>Password</label>
-            <input type="password" value={password} onChange={(e)=>{setPassword(e.target.value)}} />
+            <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
+            type="password" value={password} onChange={(e)=>{setPassword(e.target.value)}} />
             <br/>
 
             <label>Select a club you are a member of (You can skip)</label>
-            <select onChange={(e)=>{
+            <select 
+             className= "select select-bordered bg-white select-sm w-full max-w-xs"
+            onChange={(e)=>{
                 const option = e.target.options[e.target.selectedIndex];
                 console.log("value",option.value);
                 setClubName(option.value)
@@ -146,7 +156,9 @@ const SignUp = () =>{
             </select>
             <br/>
 
-            <button disabled={isLoading} onClick={handleSubmit}>Sign up</button>
+            <button 
+            className="btn btn-outline"
+            disabled={isLoading} onClick={handleSubmit}>Sign up</button>
             {error && <div>{error}</div>}
 
         </form>

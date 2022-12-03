@@ -13,6 +13,8 @@ import ViewFeedback from './pages/ViewFeedback';
 import SignUp from './pages/SignUp';
 import LogIn from './pages/LogIn';
 import UserDashboard from './pages/UserDashboard';
+import Setting from './pages/Setting'
+import ChangePassword from './pages/ChangePassword';
 
 function App() {
   const { user } = useAuthContext();
@@ -23,13 +25,13 @@ function App() {
   
 
   return (
-    <div className="App">
+    <div className="App h-screen w-screen overflow-y-scroll" data-theme="valentine">
       <BrowserRouter>
       {user && 
         < Navbar />
       }
         
-      <h3>------------</h3>
+     
       
       <Routes>
       <Route path="/" element={<Home />} />
@@ -41,7 +43,9 @@ function App() {
       <Route path="viewFeedback" element = { user ? <ViewFeedback /> : <Navigate to="/"/>} />
       <Route path="signup" element = {!user ? <SignUp /> : <Navigate to="/dashboard" />}/>
       <Route path="login" element = {!user ? <LogIn /> : <Navigate to="/dashboard"  />}/>
-      <Route path="dashboard/"element ={user ? <UserDashboard /> : <Navigate to="/" />} />
+      <Route path="dashboard"element ={user ? <UserDashboard /> : <Navigate to="/" />} />
+      <Route path="setting" element={user?<Setting /> : <Navigate to="/" />} />
+      <Route path="changepassword" element = {user?<ChangePassword />:<Navigate to="/" />} />
       </Routes>
       </BrowserRouter>
     </div>

@@ -48,20 +48,28 @@ const ViewClub = () => {
 
     return (<div>
         <h1>Look at the clubs!</h1>
-        <div className = "clubs">
-            {clubs && clubs.map((club)=>{
-                return <div key={club._id}>
 
-                    <button onClick={()=>deleteClub(club)}> X  </button>
-    
-                   <ClubDetails evt={club} />
-                   
-                    </div>
-            })}
-        </div>
+        {user && user.user.userType  &&(
+             <div className = "clubs">
+             {clubs && clubs.map((club)=>{
+                 return <div key={club._id}>
+ 
+     
+                    <ClubDetails evt={club} />
+                    
+                     </div>
+             })}
+         </div>
+
+        )
+        }
+     
+       
     </div>)
 
 }
 
 export default ViewClub;
+
+
 

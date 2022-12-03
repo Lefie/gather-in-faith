@@ -123,9 +123,7 @@ const Home = () =>{
     }
     });
     const json = await response.json();
-    console.log(json.favEvent)
-
-
+   
     if(response.ok){
     console.log("added to user succesfully");
     
@@ -133,22 +131,56 @@ const Home = () =>{
 
 }
 
-    return (<div>
-        <h1>This is home</h1>
+    return (<div className="prose p-10">
+        <h1 className="text-5xl">This is home</h1>
         <p>Welcome to Gather in Faith<br/></p>
         
         {!user && (<div>
         <p>If you are new here, register</p>
-        <button onClick={redirectToSignup}>Register</button>
+        <button className='btn btn-xs btn-outline' onClick={redirectToSignup}>Register</button>
         <p>If you have been here before, log in</p>
-        <button onClick={redirectToLogin}>login</button>
+        <button className='btn btn-xs btn-outline' onClick={redirectToLogin}>login</button>
        </div>)}
 
-       {user && (<div> 
+
+
+       {user && user.user.userType && (<div> 
 
         <h1>All events</h1>
         <div className = "events"> 
             {events && events.map((event)=>{
+
+                return (<div key={event._id}>
+
+                   
+                    <EvtDetails evt={event} />
+                    <button className="btn btn-xs" onClick={()=> {
+                    addFav(event);
+                    }}> Add/Remove Favorite</button>
+                    <p>toggle to add / remove</p>
+                <br/>
+                </div>)
+            })
+            }
+            <div class="w-full flex justify-center">
+            <button className="btn btn-primary" onClick={handleClick}>Submit Favorite </button>
+            </div>
+        
+        </div>
+       </div>)
+       }
+      
+       
+        
+    </div>)
+
+}
+
+export default Home;
+
+/*
+
+ {events && events.map((event)=>{
 
                 return (<div key={event._id}>
 
@@ -160,16 +192,7 @@ const Home = () =>{
                 <br/>
                 </div>)
             })
-            }
-            <button onClick={handleClick}>Add to my Fav</button>
-        
-        </div>
-       </div>)
-       }
-       
-        
-    </div>)
-
 }
 
-export default Home;
+
+*/

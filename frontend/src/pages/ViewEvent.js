@@ -143,6 +143,10 @@ const ViewEvent = () =>{
             })}
             <button onClick={handleClick}>Add to my Fav</button>
         </div>
+        {user && user.user.password &&(
+        <div>{user.user.password}</div>
+       )
+       }
     </div>);
 }
 

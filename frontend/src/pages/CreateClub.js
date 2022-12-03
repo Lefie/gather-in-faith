@@ -18,7 +18,15 @@ const CreateClub = () =>{
     const [clubDenomination,setClubDenomination] = useState('');
     const [clubAudience,setClubAudience] =useState(options[0].label); 
     const [userId,setUserId] = useState(user.user._id);
-    const [userClub,setUserClub] = useState(false);
+    const [userClub,setUserClub] = useState(()=>{
+        if(user && user.user.club){
+           return true
+        }
+        else {
+            return false;
+        }
+        
+    });
     const [error,setError] = useState(null);
 
     
@@ -26,9 +34,7 @@ const CreateClub = () =>{
     const handleSubmit = async (e) =>{
         e.preventDefault();
         
-        
-
-       
+    
 
         if(!user){
             console.log("must be logged in")
@@ -38,11 +44,13 @@ const CreateClub = () =>{
 
         if(user.user.userType!=="chaplain"){
             console.log("Sorry, you cannot register a club");
+            setError("Sorry, you cannot register a club");
             return;
         }
 
         if(userClub){
             console.log("You already have a club. ");
+            setError("You already have a club. ");
             return;
         }
 
@@ -120,13 +128,14 @@ const CreateClub = () =>{
 
 
 
-    return (<div>
+    return (<div className='prose p-10'>
 
         <h1>Register your club!</h1>
         <p> Tell us something about your club </p>
         <form onSubmit={handleSubmit}>
             <label>What is the name of your club ?</label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={clubName}
             onChange = {(e)=>setClubName(e.target.value)}
@@ -134,6 +143,7 @@ const CreateClub = () =>{
             <br/>
             <label>Enter a brief description of your club </label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={clubDescription}
             onChange = {(e)=>setClubDescription(e.target.value)}
@@ -142,6 +152,7 @@ const CreateClub = () =>{
             <br/>
             <label>What is your club denomination </label>
             <input 
+            className="input bg-white input-bordered input-sm w-full max-w-xs"
             type="text"
             value={clubDenomination}
             onChange = {(e)=>setClubDenomination(e.target.value)}
@@ -150,7 +161,8 @@ const CreateClub = () =>{
             <br/>
             <label> Is your club going to target undergrads, grads students, or both ?</label>
            
-             <select value = {clubAudience} onChange={(e)=>{
+             <select className= "select select-bordered bg-white select-sm w-full max-w-xs"
+             value = {clubAudience} onChange={(e)=>{
                 setClubAudience(e.target.value);
                 console.log(options);
              }} >
@@ -159,8 +171,10 @@ const CreateClub = () =>{
              })}
                 
             </select>
-         <button> submit </button>
+            <br/>
+         <button className='btn btn-xs'> submit </button>
         </form>
+        {error && <div>{error}</div>}
     </div>)
 
 }

@@ -104,6 +104,7 @@ const FeedbackDetails = ({feedback}) =>{
             <div>
                 <label>Select an event</label>
         <select 
+        className= "select select-bordered bg-white select-sm w-full max-w-xs"
         value = {eventName}
         onChange={(e)=>{ 
             const option = e.target.options[e.target.selectedIndex];
@@ -124,6 +125,7 @@ const FeedbackDetails = ({feedback}) =>{
 
         <label>Are you a Christian ? </label>
         <select 
+        className= "select select-bordered bg-white select-sm w-full max-w-xs"
         value={christianText}
         onChange={(e)=>{
          
@@ -143,6 +145,7 @@ const FeedbackDetails = ({feedback}) =>{
         <br/>
         <label>Are you a member of any Christian club on campus ? </label>
         <select 
+        className= "select select-bordered bg-white select-sm w-full max-w-xs"
         value={memberText}
         onChange={(e)=>{
             const option = e.target.options[e.target.selectedIndex];
@@ -162,6 +165,7 @@ const FeedbackDetails = ({feedback}) =>{
 
         <label>Rate your experience with this event on a scale of 1 to 10 </label>
         <input 
+        className="input bg-white input-bordered input-sm w-full max-w-xs"
         type="Number"
         min="0"
         max="10"
@@ -173,14 +177,14 @@ const FeedbackDetails = ({feedback}) =>{
 
         <label>Write your feedback here</label>
         <input 
+        className="input bg-white input-bordered input-sm w-full max-w-xs"
         type="text"
         value={comment}
         onChange={(e)=>{setComment(e.target.value)}}
         />
         <br/>
 
-        <button onClick={updateFeedback}>Update Feedback </button>
-
+        <button className='btn btn-xs btn-outline' onClick={updateFeedback}>Update Feedback </button>
 
             </div>
             }
@@ -188,13 +192,19 @@ const FeedbackDetails = ({feedback}) =>{
 
 
              {!isEditing && feedback.event && (
-                <div>
-                    <h4 style={{display: "inline-block"}}>{eventName}</h4>
-                    <button onClick={() => setEditing(true)}>Edit</button>
+                <div className="card w-96 bg-base-300  text-primary-content">
+                     <div className="card-body">
+                     <h4 className="card-title items-center text-center">{eventName}</h4>
+                    
                     <p>event rating : {rating}</p>
                     <p>event feedback : {comment}</p>
                     <p>User is a christian : {`${isChristian}`}</p>
                     <p>User is a member of a Christian club on campus:  {`${isMember}`}</p>
+                    <div className="card-actions justify-center">
+                    <button className='btn btn-xs'onClick={() => setEditing(true)}>Edit</button>
+                    </div>
+                    </div>
+                    
                 </div>
              )
             }

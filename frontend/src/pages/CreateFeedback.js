@@ -105,11 +105,12 @@ const CreateFeedback = () =>{
  
 
 
-    return (<div>
+    return (<div className='prose p-10'>
         <h1>Submit a feedback</h1>
       <form className="feedbackForm" onSubmit={handleSubmit}>
         <label>Select an event</label>
         <select 
+        className= "select select-bordered bg-white select-sm w-full max-w-xs"
         value = {event}
         onChange={(e)=>{ 
             const option = e.target.options[e.target.selectedIndex];
@@ -130,6 +131,7 @@ const CreateFeedback = () =>{
         <label>Just a few questions about you...</label>
         <label>Are you a Christian ? </label>
         <select 
+        className= "select select-bordered bg-white select-sm w-full max-w-xs"
         value={christianText}
         onChange={(e)=>{
          
@@ -151,6 +153,7 @@ const CreateFeedback = () =>{
 
         <label>Are you a member of any Christian club on campus ? </label>
         <select 
+        className= "select select-bordered bg-white select-sm w-full max-w-xs"
         value={memberText}
         onChange={(e)=>{
             const option = e.target.options[e.target.selectedIndex];
@@ -171,6 +174,8 @@ const CreateFeedback = () =>{
 
         <label>Rate your experience with this event on a scale of 1 to 10 </label>
         <input 
+        className="input bg-white input-bordered input-sm w-full max-w-xs"
+
         type="Number"
         min="0"
         max="10"
@@ -182,16 +187,18 @@ const CreateFeedback = () =>{
 
         <label>Write your feedback here</label>
         <input 
+        className="input bg-white input-bordered input-sm w-full max-w-xs"
         type="text"
         value={comment}
         onChange={(e)=>{setComment(e.target.value)}}
         />
         <br/>
 
-        <button>Submit </button>
+        <button className="btn btn-xs">Submit </button>
        
 
       </form>
+      {error && <div>{error}</div>}
 
     </div>)
 

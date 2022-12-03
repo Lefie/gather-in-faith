@@ -35,13 +35,12 @@ const userSchema = new mongoose.Schema({
     },
     password:{
         type:String, 
-        required:[true,"please enter a password"],
-        minlength:[6,"Min length is 6"]
+        required:[true,"please enter a password"]
+        
     },
     club:{type:Schema.Types.ObjectId,ref:'Club'},
     favEvent:[{type:Schema.Types.ObjectId,ref:'Event'}]
 })
-
 
 //schema for feedback 
 const feedbackSchema = new mongoose.Schema({
