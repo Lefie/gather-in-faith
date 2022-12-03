@@ -113,7 +113,9 @@ Site map
 * (2points) tailwind.css 
   * Adding this to my research topic because I found Daisy UI to be a good library to style the frontend 
 
-* (1 point) User a server-side js library JWT for authentication
+* (1 point) Used a server-side js library JWT for authentication
+
+* (1 point) Used a server-side js library validator to validate email. 
 
 12 points total out of 10 required points 
 
