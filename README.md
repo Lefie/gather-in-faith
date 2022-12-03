@@ -111,9 +111,11 @@ Site map
     * used React.js as the frontend framework. I have used React only once before and still do not know much. I will assign it 6. 
 
 * (2points) tailwind.css 
-  * Adding this to my research topic because I found Daisy UI to be a good library to style the frontend
+  * Adding this to my research topic because I found Daisy UI to be a good library to style the frontend 
 
-11 points total out of 10 required points 
+* (1 point) User a server-side js library JWT for authentication
+
+12 points total out of 10 required points 
 
 
 ## [Link to Initial Main Project File](app.mjs) 
@@ -123,4 +125,5 @@ Site map
 1. [dotenv](https://www.npmjs.com/package/dotenv) 
 2. [tutorial on react.js](https://reactjs.org/) 
 3. [DaisyUI](https://daisyui.com/)
+4. [MERN auth toturial](https://youtu.be/WsRBmwNkv3Q)
 
