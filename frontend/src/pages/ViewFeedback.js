@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from 'react';
 import FeedbackDetails from '../component/FeedbackDetails';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -13,10 +14,8 @@ const ViewFeedback = () =>{
 
 
     useEffect(()=>{
-        //https://gatherinfaith-backend.herokuapp.com/api/
-        // https://gatherinfaith-backend.herokuapp.com/api
         const fetchEvts = async() =>{
-            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
+            const resp = await fetch(`${API_URL}/api/event`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                     }            
@@ -37,7 +36,7 @@ const ViewFeedback = () =>{
     useEffect(()=>{
 
         const fetchFeedbacks = async() =>{
-            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/feedback/getFeedback",{
+            const response = await fetch(`${API_URL}/api/feedback/getFeedback`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -60,7 +59,7 @@ const ViewFeedback = () =>{
             return
         }
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/feedback/deleteFeedback/${fb._id}`,{
+        const response = await fetch(`${API_URL}/api/feedback/deleteFeedback/${fb._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",

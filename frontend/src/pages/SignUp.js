@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import { useState, useEffect } from 'react';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -25,7 +26,7 @@ const SignUp = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/club/getClubs');
+            const response = await fetch(`${API_URL}/api/club/getClubs`);
             const json = await response.json();
             console.log("here",json)
             setClubs(json);
@@ -62,7 +63,7 @@ const SignUp = () =>{
         }
         console.log(newUser.password.length)
 
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/user/signup',{
+        const response = await fetch(`${API_URL}/api/user/signup`,{
             method:'POST',
             body: JSON.stringify(newUser),
             headers:{

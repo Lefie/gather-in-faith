@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from 'react';
 import EvtDetails from '../component/EvtDetails';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -10,10 +11,8 @@ const ViewEvent = () =>{
     const [fullname,setFullname] = useState(user.user.fullname);
 
     useEffect(()=>{
-        //https://gatherinfaith-backend.herokuapp.com/api/
-        // https://gatherinfaith-backend.herokuapp.com/api
         const fetchEvts = async() =>{
-            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
+            const resp = await fetch(`${API_URL}/api/event`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -31,13 +30,12 @@ const ViewEvent = () =>{
     },[user]);
     
 
-    // https://gatherinfaith-backend.herokuapp.com/api/${event._id}
     const deleteEvent = async(event) => {
         if(!user){
             console.log("must be logged in to delete");
             return
         }
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/event/${event._id}`,{
+        const response = await fetch(`${API_URL}/api/event/${event._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",
@@ -104,7 +102,7 @@ const ViewEvent = () =>{
 
        
       
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/addFav`,{
+        const response = await fetch(`${API_URL}/api/user/addFav`,{
         method:'POST',
         body: JSON.stringify(obj),
         headers:{

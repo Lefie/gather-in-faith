@@ -129,3 +129,29 @@ Site map
 3. [DaisyUI](https://daisyui.com/)
 4. [MERN auth toturial](https://youtu.be/WsRBmwNkv3Q)
 
+
+
+## Running locally
+
+1. `cd backend && cp .env.example .env`, fill in `MG_URI` and `SECRET`, then `npm install && npm run dev` (API on http://localhost:4000).
+2. In another terminal: `cd frontend && npm install && npm start` (app on http://localhost:3000). It talks to the local backend by default.
+
+## Deploying (Railway + Vercel)
+
+The backend runs on [Railway](https://railway.app), the frontend on [Vercel](https://vercel.com), and the data in [MongoDB Atlas](https://www.mongodb.com/atlas).
+
+**1. MongoDB Atlas** — create (or resume) a cluster, copy its connection string, and under *Network Access* allow `0.0.0.0/0` (Railway has no fixed IP).
+
+**2. Backend on Railway**
+- New project → Deploy from GitHub repo → this repo.
+- In the service's *Settings*, set **Root Directory** to `backend`. Railway runs `npm start` (`node app.mjs`).
+- In *Variables*, set `MG_URI`, `SECRET` (any long random string) and `CLIENT_URL` (your Vercel URL, no trailing slash; several can be comma-separated). `PORT` is provided by Railway.
+- In *Settings → Networking*, generate a public domain. Opening `https://<domain>/api/club/getClubs` should return JSON.
+
+**3. Frontend on Vercel**
+- Add New → Project → this repo. Set **Root Directory** to `frontend` (framework: Create React App).
+- In *Environment Variables*, set `REACT_APP_API_URL` to the Railway URL (no trailing slash).
+- Deploy. If you change `REACT_APP_API_URL` later, redeploy: it is baked in at build time.
+- `frontend/vercel.json` sends every path to `index.html` so React Router pages work on refresh.
+
+**4.** Put the final Vercel URL in Railway's `CLIENT_URL` if it differs from what you set, and let Railway redeploy.

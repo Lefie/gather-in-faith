@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from 'react';
 import ClubDetails from '../component/ClubDetails';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -9,7 +10,7 @@ const ViewClub = () => {
 
     useEffect(()=>{
         const fetchClubs = async() =>{
-            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/club/getClubs",{
+            const resp = await fetch(`${API_URL}/api/club/getClubs`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -32,7 +33,7 @@ const ViewClub = () => {
           return;
         }
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/club/deleteClub/${event._id}`,{
+        const response = await fetch(`${API_URL}/api/club/deleteClub/${event._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",

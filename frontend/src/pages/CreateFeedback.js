@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import { useState, useEffect } from 'react';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -24,7 +25,7 @@ const CreateFeedback = () =>{
        //fetch a list of events
        useEffect(()=>{
         const fetchEvents = async() =>{
-            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
+            const response = await fetch(`${API_URL}/api/event`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -59,7 +60,7 @@ const CreateFeedback = () =>{
 
         console.log(feedbackObj);
 
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/feedback/createFeedback',{
+        const response = await fetch(`${API_URL}/api/feedback/createFeedback`,{
             method:'POST',
             body: JSON.stringify(feedbackObj),
             headers:{

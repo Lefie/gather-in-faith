@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useAuthContext } from "../hooks/useAuthContext";
 import { useEffect,useState } from "react";
 import EvtDetails from '../component/EvtDetails';
@@ -19,7 +20,7 @@ const UserDashboard = () =>{
 
     useEffect(()=>{
         const fetchUser = async() =>{
-            const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/getUser/${userId}`,{
+            const response = await fetch(`${API_URL}/api/user/getUser/${userId}`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`
                 }
@@ -38,7 +39,7 @@ const UserDashboard = () =>{
 
     useEffect(()=>{
         const fetchEvents = async() =>{
-            const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
+            const response = await fetch(`${API_URL}/api/event`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`
                 }
@@ -58,7 +59,7 @@ const UserDashboard = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/club/getClubs',{
+            const response = await fetch(`${API_URL}/api/club/getClubs`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`
                 }
@@ -99,7 +100,7 @@ const UserDashboard = () =>{
       return;
     }
 
-    const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/club/deleteClub/${event._id}`,{
+    const response = await fetch(`${API_URL}/api/club/deleteClub/${event._id}`,{
         method:'DELETE',
         headers:{
             'Content-Type' : "application/json",
@@ -116,7 +117,7 @@ const UserDashboard = () =>{
                 console.log("must be logged in to delete");
                 return
             }
-            const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/event/${event._id}`,{
+            const response = await fetch(`${API_URL}/api/event/${event._id}`,{
                 method:'DELETE',
                 headers:{
                     'Content-Type' : "application/json",

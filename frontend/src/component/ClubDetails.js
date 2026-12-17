@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useAuthContext } from "../hooks/useAuthContext";
 
@@ -36,11 +37,9 @@ const ClubDetails = ({evt}) =>{
 
        
 
-        //https://gatherinfaith-backend.herokuapp.com/api/${evt._id}
        
-        //http://localhost:4000/api/club/updateClub/${evt._id}
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/club/updateClub/${evt._id}`,{
+        const response = await fetch(`${API_URL}/api/club/updateClub/${evt._id}`,{
             method:'PATCH',
             body: JSON.stringify(clubObj),
             headers:{

@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from '../hooks/useAuthContext';
 import { useEffect, useState } from 'react';
@@ -29,10 +30,8 @@ const Home = () =>{
     }
 
     useEffect(()=>{
-        //https://gatherinfaith-backend.herokuapp.com/api/
-        // https://gatherinfaith-backend.herokuapp.com/api
         const fetchEvts = async() =>{
-            const resp = await fetch("https://gatherinfaith-backend.herokuapp.com/api/event",{
+            const resp = await fetch(`${API_URL}/api/event`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -54,7 +53,7 @@ const Home = () =>{
             console.log("must be logged in to delete");
             return
         }
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/event/${event._id}`,{
+        const response = await fetch(`${API_URL}/api/event/${event._id}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",
@@ -114,7 +113,7 @@ const Home = () =>{
 
    
   
-    const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/addFav`,{
+    const response = await fetch(`${API_URL}/api/user/addFav`,{
     method:'POST',
     body: JSON.stringify(obj),
     headers:{

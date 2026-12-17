@@ -13,9 +13,17 @@ dotenv.config(); // process.env -> now it has keys and values defined in .env fi
 const app = express();
 
 //some middleware
+// Which sites may call this API. Set CLIENT_URL on Railway to your Vercel URL;
+// several can be given separated by commas. localhost:3000 is allowed for development.
+const allowedOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((url) => url.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+    .concat(["http://localhost:3000"]);
+
 app.use(cors(
     {
-        origin: ["https://gatherinfaith-frontend.herokuapp.com"],
+        origin: allowedOrigins,
     }
 ));
 

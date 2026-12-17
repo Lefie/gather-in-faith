@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import { useState, useEffect } from 'react';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -63,7 +64,7 @@ const CreateClub = () =>{
 
      
 
-        const response = await fetch("https://gatherinfaith-backend.herokuapp.com/api/club/createClub",{
+        const response = await fetch(`${API_URL}/api/club/createClub`,{
             method:'POST',
             body: JSON.stringify(object),
             headers:{

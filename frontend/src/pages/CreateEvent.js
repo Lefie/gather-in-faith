@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from 'react';
 import { useAuthContext } from '../hooks/useAuthContext';
 
@@ -17,7 +18,7 @@ const CreateEvent = () =>{
 
     useEffect(() => {
         const fetchClubs = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/club/getClubs',{
+            const response = await fetch(`${API_URL}/api/club/getClubs`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -101,9 +102,7 @@ const CreateEvent = () =>{
        
         
 
-        //https://gatherinfaith-backend.herokuapp.com/api/users/
-        //https://gatherinfaith-backend.herokuapp.com/api
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/event',{
+        const response = await fetch(`${API_URL}/api/event`,{
             method:'POST',
             body: JSON.stringify(event),
             headers:{

@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useAuthContext } from "../hooks/useAuthContext";
 import { useEffect,useState } from "react";
 import EvtDetails from '../component/EvtDetails';
@@ -19,7 +20,7 @@ const Setting = () =>{
 
     useEffect(()=>{
         const fetchCurUser = async() =>{
-            const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/getUser/${userId}`,{
+            const response = await fetch(`${API_URL}/api/user/getUser/${userId}`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -44,7 +45,7 @@ const Setting = () =>{
           return;
         }
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/deleteUser/${userId}`,{
+        const response = await fetch(`${API_URL}/api/user/deleteUser/${userId}`,{
             method:'DELETE',
             headers:{
                 'Content-Type' : "application/json",

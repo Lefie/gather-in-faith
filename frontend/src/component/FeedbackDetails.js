@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useHref } from "react-router-dom";
 import { useAuthContext } from "../hooks/useAuthContext";
@@ -44,7 +45,7 @@ const FeedbackDetails = ({feedback}) =>{
 
     useEffect(() => {
         const fetchEvts = async() =>{
-            const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/event',{
+            const response = await fetch(`${API_URL}/api/event`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
@@ -78,7 +79,7 @@ const FeedbackDetails = ({feedback}) =>{
         console.log(feedbackObj);
 
 
-        const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/feedback/updateFeedback/${feedback._id}`,{
+        const response = await fetch(`${API_URL}/api/feedback/updateFeedback/${feedback._id}`,{
             method:'PATCH',
             body: JSON.stringify(feedbackObj),
             headers:{

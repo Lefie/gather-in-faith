@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useAuthContext } from "../hooks/useAuthContext";
 import { useNavigate } from "react-router-dom";
@@ -33,7 +34,7 @@ const ChangePassword = () =>{
     }
 
     console.log(updateInfo)
-    const response = await fetch(`https://gatherinfaith-backend.herokuapp.com/api/user/updateUser/${user.user._id}`,{
+    const response = await fetch(`${API_URL}/api/user/updateUser/${user.user._id}`,{
             method:'PATCH',
             body: JSON.stringify(updateInfo),
             headers:{

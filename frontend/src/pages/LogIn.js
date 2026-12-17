@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import { useState, useEffect } from 'react';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -19,7 +20,7 @@ const Login = () =>{
         }
         console.log(loginInfo)
 
-        const response = await fetch('https://gatherinfaith-backend.herokuapp.com/api/user/login',{
+        const response = await fetch(`${API_URL}/api/user/login`,{
             method:'POST',
             body: JSON.stringify(loginInfo),
             headers:{
