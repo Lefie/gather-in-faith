@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "## Overview There is a decent amount of Christian students at NYU, and there are over 40 official and unofficial Christian clubs to serve these Christian students. The struggle comes when one Christian student wants to find out more about Christian events and activites on campus, but they have to follow every club on their instagram to know what events are happening. Another struggle comes when chaplains (leaders of Christian fellowships ) designed amazing flyers to post on instagram in hopes of more students to come to their events, but not many students show up because students simply are overwhelmed by the amount of instagram accounts they have to keep track of in order to know that an event is happening. So here is how Gather in Faith can help.",
   "main": "app.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node app.mjs",
     "test": "echo \"Error: no test specified\" && exit 1",
