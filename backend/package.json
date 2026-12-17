@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node app.mjs",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon app.mjs"
+    "dev": "nodemon app.mjs",
+    "seed": "node scripts/seed.mjs"
   },
   "repository": {
     "type": "git",
