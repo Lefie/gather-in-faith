@@ -51,7 +51,14 @@ mongoose.connect(process.env.MG_URI)
 
 })
 .catch((error)=>{
-    console.log("Bad news");
-    console.log(error)
+    // Exit with an error so the host (Railway) marks the deploy as crashed and retries,
+    // instead of reporting a "completed" process that serves nothing.
+    console.error("Could not connect to MongoDB:", error.message);
+    if (error.reason && error.reason.servers) {
+        for (const [host, server] of error.reason.servers) {
+            if (server.error) console.error(`  ${host}: ${server.error.message}`);
+        }
+    }
+    process.exit(1);
 })
 
